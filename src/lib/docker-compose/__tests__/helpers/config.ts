@@ -1,140 +1,122 @@
-import type { DockerComposeConfig } from '../../types';
+import type { DockerComposeConfig } from "../../types"
 
 /**
  * Create a mock Docker Compose configuration with default values
  * @param overrides Partial configuration to override defaults
  * @returns Complete Docker Compose configuration
  */
-export function createMockConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createMockConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   const defaults: DockerComposeConfig = {
-    profile: 'quick-start',
-    enabledExecutors: ['claude'],
-    httpPort: '8080',
+    profile: "quick-start",
+    enabledExecutors: ["claude"],
+    httpPort: "8080",
     enableHttps: false,
-    httpsPort: '443',
-    lanIp: '192.168.1.100',
-    containerName: 'hagicode',
-    imageTag: '0',
-    hostOS: 'linux',
-    imageRegistry: 'docker-hub',
-    aspNetEnvironment: 'Production',
-    timezone: 'Asia/Shanghai',
-    databaseType: 'sqlite',
-    licenseKeyType: 'public',
-    licenseKey: 'public-license-key',
-    anthropicApiProvider: 'anthropic',
-    anthropicAuthToken: 'test-token',
-    anthropicUrl: '',
-    codexApiKey: '',
+    httpsPort: "443",
+    lanIp: "192.168.1.100",
+    containerName: "hagicode",
+    imageTag: "0",
+    hostOS: "linux",
+    imageRegistry: "docker-hub",
+    aspNetEnvironment: "Production",
+    timezone: "Asia/Shanghai",
+    databaseType: "sqlite",
+    licenseKeyType: "public",
+    licenseKey: "public-license-key",
+    anthropicApiProvider: "anthropic",
+    anthropicAuthToken: "test-token",
+    anthropicUrl: "",
+    codexApiKey: "",
     codexBaseUrl: undefined,
-    openCodeModel: 'anthropic/claude-sonnet-4',
-    openCodeConfigMode: 'default-managed',
-    openCodeConfigHostPath: '',
-    openCodeAuthHostPath: '',
-    openCodeModelsHostPath: '',
+    openCodeModel: "anthropic/claude-sonnet-4",
+    openCodeConfigMode: "default-managed",
+    openCodeConfigHostPath: "",
+    openCodeAuthHostPath: "",
+    openCodeModelsHostPath: "",
     acceptEula: false,
     enableCodeServer: true,
-    codeServerHost: '127.0.0.1',
-    codeServerPort: '36529',
+    codeServerHost: "127.0.0.1",
+    codeServerPort: "36529",
     codeServerPublishToHost: false,
-    codeServerPublishedPort: '36529',
-    codeServerAuthMode: 'none',
-    codeServerPassword: '',
-    workdirPath: '/home/user/repos',
+    codeServerPublishedPort: "36529",
+    codeServerAuthMode: "none",
+    codeServerPassword: "",
+    workdirPath: "/home/user/repos",
     workdirCreatedByRoot: true,
-    puid: '1000',
-    pgid: '1000',
+    puid: "1000",
+    pgid: "1000",
     anthropicSonnetModel: undefined,
     anthropicOpusModel: undefined,
     anthropicHaikuModel: undefined,
-    claudeCodeExperimentalAgentTeams: false
-  };
+    claudeCodeExperimentalAgentTeams: false,
+  }
 
-  return { ...defaults, ...overrides };
+  return { ...defaults, ...overrides }
 }
 
-export function createQuickStartConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createQuickStartConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    profile: 'quick-start',
-    hostOS: 'linux',
+    profile: "quick-start",
+    hostOS: "linux",
     workdirCreatedByRoot: true,
-    ...overrides
-  });
+    ...overrides,
+  })
 }
 
-export function createFullCustomConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createFullCustomConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    profile: 'full-custom',
-    ...overrides
-  });
+    profile: "full-custom",
+    ...overrides,
+  })
 }
 
-export function createWindowsConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createWindowsConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    hostOS: 'windows',
-    workdirPath: 'C:\\\\repos',
+    hostOS: "windows",
+    workdirPath: "C:\\\\repos",
     workdirCreatedByRoot: true,
-    ...overrides
-  });
+    ...overrides,
+  })
 }
 
-export function createLinuxNonRootConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createLinuxNonRootConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    hostOS: 'linux',
+    hostOS: "linux",
     workdirCreatedByRoot: false,
-    puid: '1000',
-    pgid: '1000',
-    ...overrides
-  });
+    puid: "1000",
+    pgid: "1000",
+    ...overrides,
+  })
 }
 
-export function createZaiProviderConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createZaiProviderConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    anthropicApiProvider: 'zai',
-    ...overrides
-  });
+    anthropicApiProvider: "zai",
+    ...overrides,
+  })
 }
 
-export function createAnthropicProviderConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createAnthropicProviderConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    anthropicApiProvider: 'anthropic',
-    ...overrides
-  });
+    anthropicApiProvider: "anthropic",
+    ...overrides,
+  })
 }
 
-export function createCustomProviderConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createCustomProviderConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    anthropicApiProvider: 'custom',
-    anthropicUrl: 'https://custom-api.example.com',
-    ...overrides
-  });
+    anthropicApiProvider: "custom",
+    anthropicUrl: "https://custom-api.example.com",
+    ...overrides,
+  })
 }
 
-export function createOpenCodeConfig(
-  overrides: Partial<DockerComposeConfig> = {}
-): DockerComposeConfig {
+export function createOpenCodeConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    enabledExecutors: ['opencode'],
-    anthropicAuthToken: '',
-    openCodeModel: 'anthropic/claude-sonnet-4',
-    ...overrides
-  });
+    enabledExecutors: ["opencode"],
+    anthropicAuthToken: "",
+    openCodeModel: "anthropic/claude-sonnet-4",
+    ...overrides,
+  })
 }
 
-export const FIXED_DATE = new Date('2024-01-01T00:00:00Z');
+export const FIXED_DATE = new Date("2024-01-01T00:00:00Z")

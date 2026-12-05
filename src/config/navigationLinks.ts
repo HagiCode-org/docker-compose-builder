@@ -1,45 +1,45 @@
-import { BookOpen, Globe, Github, MessageSquare } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { BookOpen, Globe, Github, MessageSquare } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 
 export const NAVIGATION_LINKS = {
   officialSite: {
-    url: 'https://hagicode.com',
-    labelKey: 'common:header.navigation.officialSite',
+    url: "https://hagicode.com",
+    labelKey: "common:header.navigation.officialSite",
     icon: Globe,
     external: true,
   },
   officialDocs: {
-    url: 'https://docs.hagicode.com/installation/docker-compose/',
-    labelKey: 'common:header.navigation.officialDocs',
+    url: "https://docs.hagicode.com/installation/docker-compose/",
+    labelKey: "common:header.navigation.officialDocs",
     icon: BookOpen,
     external: true,
   },
   githubRepo: {
-    url: 'https://github.com/HagiCode-org/site',
-    labelKey: 'common:header.navigation.githubRepo',
+    url: "https://github.com/HagiCode-org/site",
+    labelKey: "common:header.navigation.githubRepo",
     icon: Github,
     external: true,
   },
   discord: {
-    url: 'https://discord.gg/qY662sJK',
-    labelKey: 'common:header.navigation.discord',
+    url: "https://discord.gg/qY662sJK",
+    labelKey: "common:header.navigation.discord",
     icon: MessageSquare,
     external: true,
   },
   qqGroup: {
     url: null,
-    labelKey: 'common:header.navigation.qqGroup',
+    labelKey: "common:header.navigation.qqGroup",
     icon: null,
-    groupNumber: '610394020',
-    action: 'copy',
+    groupNumber: "610394020",
+    action: "copy",
   },
-} as const;
+} as const
 
 export interface NavigationLink {
-  url: string | null;
-  labelKey: string;
-  icon: LucideIcon | null;
-  external?: boolean;
-  groupNumber?: string;
-  action?: 'copy' | null;
+  url: string | null
+  labelKey: string
+  icon: LucideIcon | null
+  external?: boolean
+  groupNumber?: string
+  action?: "copy" | null
 }

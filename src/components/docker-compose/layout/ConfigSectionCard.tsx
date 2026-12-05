@@ -1,38 +1,33 @@
-import type { ReactNode } from 'react';
-import { AlertTriangle, ArrowRight } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import type { ReactNode } from "react"
+import { AlertTriangle, ArrowRight } from "lucide-react"
+import { useTranslation } from "react-i18next"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
-import { SectionStatusBadge } from './SectionStatusBadge';
-import type { WorkspaceSection } from './workspaceSections';
+import { SectionStatusBadge } from "./SectionStatusBadge"
+import type { WorkspaceSection } from "./workspaceSections"
 
 interface ConfigSectionCardProps {
-  section: WorkspaceSection;
-  children: ReactNode;
-  className?: string;
-  action?: ReactNode;
+  section: WorkspaceSection
+  children: ReactNode
+  className?: string
+  action?: ReactNode
 }
 
-export function ConfigSectionCard({
-  section,
-  children,
-  className,
-  action,
-}: ConfigSectionCardProps) {
-  const { t } = useTranslation();
+export function ConfigSectionCard({ section, children, className, action }: ConfigSectionCardProps) {
+  const { t } = useTranslation()
 
   return (
     <Card
       id={`section-${section.id}`}
       tabIndex={-1}
       className={cn(
-        'scroll-mt-28 border-border/70 bg-card/95 shadow-sm transition-shadow',
-        section.status === 'active' && 'ring-2 ring-primary/20 shadow-lg',
-        section.status === 'error' && 'border-destructive/40 ring-1 ring-destructive/15',
-        className
+        "scroll-mt-28 border-border/70 bg-card/95 shadow-sm transition-shadow",
+        section.status === "active" && "ring-2 ring-primary/20 shadow-lg",
+        section.status === "error" && "border-destructive/40 ring-1 ring-destructive/15",
+        className,
       )}
     >
       <CardHeader className="border-b border-border/60">
@@ -42,10 +37,7 @@ export function ConfigSectionCard({
             <CardDescription>{t(section.descriptionKey)}</CardDescription>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <SectionStatusBadge
-              status={section.status}
-              count={section.status === 'error' ? section.errorCount : undefined}
-            />
+            <SectionStatusBadge status={section.status} count={section.status === "error" ? section.errorCount : undefined} />
             {action}
           </div>
         </div>
@@ -54,7 +46,7 @@ export function ConfigSectionCard({
           <div className="mt-3 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3">
             <div className="flex items-center gap-2 text-sm font-medium text-destructive">
               <AlertTriangle className="size-4" />
-              <span>{t('common:workspace.inlineErrorsTitle', { count: section.errorCount })}</span>
+              <span>{t("common:workspace.inlineErrorsTitle", { count: section.errorCount })}</span>
             </div>
             <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
               {section.errorFields.map((error) => (
@@ -70,12 +62,12 @@ export function ConfigSectionCard({
 
       <CardContent className="space-y-5">{children}</CardContent>
     </Card>
-  );
+  )
 }
 
 interface SectionJumpActionProps {
-  label: string;
-  onClick: () => void;
+  label: string
+  onClick: () => void
 }
 
 export function SectionJumpAction({ label, onClick }: SectionJumpActionProps) {
@@ -83,5 +75,5 @@ export function SectionJumpAction({ label, onClick }: SectionJumpActionProps) {
     <Button type="button" variant="outline" size="sm" onClick={onClick}>
       {label}
     </Button>
-  );
+  )
 }

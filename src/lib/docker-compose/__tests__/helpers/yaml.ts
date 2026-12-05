@@ -1,4 +1,4 @@
-import yaml from 'js-yaml';
+import yaml from "js-yaml"
 
 /**
  * 解析 Docker Compose YAML 字符串
@@ -7,9 +7,9 @@ import yaml from 'js-yaml';
  */
 export function parseDockerComposeYAML(yamlString: string) {
   try {
-    return yaml.load(yamlString) as any;
+    return yaml.load(yamlString) as any
   } catch (error) {
-    throw new Error(`Invalid YAML: ${error}`);
+    throw new Error(`Invalid YAML: ${error}`)
   }
 }
 
@@ -19,82 +19,82 @@ export function parseDockerComposeYAML(yamlString: string) {
  * @returns 验证结果
  */
 export function validateDockerComposeStructure(yamlString: string): {
-  valid: boolean;
-  errors: string[];
-  parsed?: any;
+  valid: boolean
+  errors: string[]
+  parsed?: any
 } {
-  const errors: string[] = [];
+  const errors: string[] = []
 
   try {
-    const parsed = parseDockerComposeYAML(yamlString);
+    const parsed = parseDockerComposeYAML(yamlString)
 
     // 验证必需的顶级键
     if (!parsed.services) {
-      errors.push('Missing required top-level key: services');
+      errors.push("Missing required top-level key: services")
     }
 
     if (!parsed.networks) {
-      errors.push('Missing required top-level key: networks');
+      errors.push("Missing required top-level key: networks")
     }
 
     // 验证 hagicode 服务存在
     if (parsed.services && !parsed.services.hagicode) {
-      errors.push('Missing required service: hagicode');
+      errors.push("Missing required service: hagicode")
     }
 
     // 验证 hagicode 服务的必需字段
     if (parsed.services?.hagicode) {
-      const hagicode = parsed.services.hagicode;
+      const hagicode = parsed.services.hagicode
 
       if (!hagicode.image) {
-        errors.push('hagicode service missing required field: image');
+        errors.push("hagicode service missing required field: image")
       }
 
       if (!hagicode.container_name) {
-        errors.push('hagicode service missing required field: container_name');
+        errors.push("hagicode service missing required field: container_name")
       }
 
-      const hasHttpsProxy = Boolean(parsed.services?.['https-proxy']);
+      const hasHttpsProxy = Boolean(parsed.services?.["https-proxy"])
       if (!hagicode.ports && !hasHttpsProxy) {
-        errors.push('hagicode service missing required field: ports');
+        errors.push("hagicode service missing required field: ports")
       }
 
       if (!hagicode.environment) {
-        errors.push('hagicode service missing required field: environment');
+        errors.push("hagicode service missing required field: environment")
       }
 
       if (!hagicode.volumes) {
-        errors.push('hagicode service missing required field: volumes');
+        errors.push("hagicode service missing required field: volumes")
       }
 
       if (!hagicode.networks) {
-        errors.push('hagicode service missing required field: networks');
+        errors.push("hagicode service missing required field: networks")
       }
     }
 
     // 验证网络配置
-    if (parsed.networks && !parsed.networks['pcode-network']) {
-      errors.push('Missing required network: pcode-network');
+    if (parsed.networks && !parsed.networks["pcode-network"]) {
+      errors.push("Missing required network: pcode-network")
     }
 
     // 验证 volumes（如果存在）
     if (parsed.volumes) {
-      const volumeKeys = Object.keys(parsed.volumes);
+      const volumeKeys = Object.keys(parsed.volumes)
       if (volumeKeys.length === 0) {
-        errors.push('volumes section is empty');
+        errors.push("volumes section is empty")
       }
     }
 
     return {
       valid: errors.length === 0,
       errors,
-      parsed
-    };
+      parsed,
+    }
   } catch (error) {
     return {
       valid: false,
-      errors: [`Failed to parse YAML: ${error}`]
-    };
+      errors: [`Failed to parse YAML: ${error}`],
+    }
   }
 }
 
@@ -107,12 +107,12 @@ export function validateDockerComposeStructure(yamlString: string): {
  */
 export function getServiceEnvVar(yamlString: string, serviceName: string, envKey: string): string | undefined {
   try {
-    const parsed = parseDockerComposeYAML(yamlString);
-    const value = parsed.services?.[serviceName]?.environment?.[envKey];
+    const parsed = parseDockerComposeYAML(yamlString)
+    const value = parsed.services?.[serviceName]?.environment?.[envKey]
     // 将所有值转换为字符串（js-yaml 会将 "1000" 解析为 number 1000）
-    return value !== undefined ? String(value) : undefined;
+    return value !== undefined ? String(value) : undefined
   } catch {
-    return undefined;
+    return undefined
   }
 }
 
@@ -123,8 +123,8 @@ export function getServiceEnvVar(yamlString: string, serviceName: string, envKey
  * @returns 卷映射数组
  */
 export function getServiceVolumes(yamlString: string, serviceName: string): string[] {
-  const parsed = parseDockerComposeYAML(yamlString);
-  return parsed.services?.[serviceName]?.volumes || [];
+  const parsed = parseDockerComposeYAML(yamlString)
+  return parsed.services?.[serviceName]?.volumes || []
 }
 
 /**
@@ -135,10 +135,10 @@ export function getServiceVolumes(yamlString: string, serviceName: string): stri
  */
 export function hasService(yamlString: string, serviceName: string): boolean {
   try {
-    const parsed = parseDockerComposeYAML(yamlString);
-    return !!parsed.services?.[serviceName];
+    const parsed = parseDockerComposeYAML(yamlString)
+    return !!parsed.services?.[serviceName]
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -150,12 +150,12 @@ export function hasService(yamlString: string, serviceName: string): boolean {
  */
 export function hasVolume(yamlString: string, volumeName: string): boolean {
   try {
-    const parsed = parseDockerComposeYAML(yamlString);
+    const parsed = parseDockerComposeYAML(yamlString)
     // 在 Docker Compose 中，空卷声明（如 "postgres-data:"）会被 js-yaml 解析为 null
     // 所以我们需要检查键是否存在，而不是值是否为真值
-    return parsed.volumes && Object.prototype.hasOwnProperty.call(parsed.volumes, volumeName);
+    return parsed.volumes && Object.prototype.hasOwnProperty.call(parsed.volumes, volumeName)
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -167,10 +167,10 @@ export function hasVolume(yamlString: string, volumeName: string): boolean {
  */
 export function hasNetwork(yamlString: string, networkName: string): boolean {
   try {
-    const parsed = parseDockerComposeYAML(yamlString);
-    return !!parsed.networks?.[networkName];
+    const parsed = parseDockerComposeYAML(yamlString)
+    return !!parsed.networks?.[networkName]
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -181,8 +181,8 @@ export function hasNetwork(yamlString: string, networkName: string): boolean {
  * @returns 端口映射数组
  */
 export function getServicePorts(yamlString: string, serviceName: string): string[] {
-  const parsed = parseDockerComposeYAML(yamlString);
-  return parsed.services?.[serviceName]?.ports || [];
+  const parsed = parseDockerComposeYAML(yamlString)
+  return parsed.services?.[serviceName]?.ports || []
 }
 
 /**
@@ -194,10 +194,10 @@ export function getServicePorts(yamlString: string, serviceName: string): string
  */
 export function hasEnvVar(yamlString: string, serviceName: string, envKey: string): boolean {
   try {
-    const envVar = getServiceEnvVar(yamlString, serviceName, envKey);
-    return envVar !== undefined && envVar !== '';
+    const envVar = getServiceEnvVar(yamlString, serviceName, envKey)
+    return envVar !== undefined && envVar !== ""
   } catch {
-    return false;
+    return false
   }
 }
 
@@ -208,6 +208,6 @@ export function hasEnvVar(yamlString: string, serviceName: string, envKey: strin
  * @returns 镜像名称
  */
 export function getServiceImage(yamlString: string, serviceName: string): string {
-  const parsed = parseDockerComposeYAML(yamlString);
-  return parsed.services?.[serviceName]?.image || '';
+  const parsed = parseDockerComposeYAML(yamlString)
+  return parsed.services?.[serviceName]?.image || ""
 }

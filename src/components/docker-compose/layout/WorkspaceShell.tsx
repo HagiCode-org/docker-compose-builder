@@ -1,26 +1,19 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react"
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils"
 
 interface WorkspaceShellProps {
-  intro: ReactNode;
-  rail: ReactNode;
-  editor: ReactNode;
-  preview: ReactNode;
-  mobilePreviewTrigger?: ReactNode;
-  className?: string;
+  intro: ReactNode
+  rail: ReactNode
+  editor: ReactNode
+  preview: ReactNode
+  mobilePreviewTrigger?: ReactNode
+  className?: string
 }
 
-export function WorkspaceShell({
-  intro,
-  rail,
-  editor,
-  preview,
-  mobilePreviewTrigger,
-  className,
-}: WorkspaceShellProps) {
+export function WorkspaceShell({ intro, rail, editor, preview, mobilePreviewTrigger, className }: WorkspaceShellProps) {
   return (
-    <div className={cn('space-y-6 lg:space-y-8', className)}>
+    <div className={cn("space-y-6 lg:space-y-8", className)}>
       {intro}
 
       <div className="lg:hidden">{mobilePreviewTrigger}</div>
@@ -33,5 +26,5 @@ export function WorkspaceShell({
       </div>
       <div className="hidden lg:block xl:hidden">{preview}</div>
     </div>
-  );
+  )
 }

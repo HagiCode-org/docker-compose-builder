@@ -8,7 +8,7 @@
  * 3. If that fails, use legacy hardcoded constants
  */
 
-import { getBuilderMessage } from '@/i18n/resources';
+import { getBuilderMessage } from "@/i18n/resources"
 
 /**
  * Provider Preset Configuration Interface
@@ -16,48 +16,48 @@ import { getBuilderMessage } from '@/i18n/resources';
  */
 export interface ProviderPreset {
   /** Unique identifier for the provider */
-  providerId: string;
+  providerId: string
   /** Display name of the provider */
-  name: string;
+  name: string
   /** Description of the provider */
-  description: string;
+  description: string
   /** Provider category (e.g., 'china-providers', 'official') */
-  category: string;
+  category: string
   /** API URLs for different purposes */
   apiUrl: {
-    codingPlanForAnthropic: string;
-  };
+    codingPlanForAnthropic: string
+  }
   /** Whether this provider is recommended */
-  recommended: boolean;
+  recommended: boolean
   /** Provider region (e.g., 'cn', 'us') */
-  region?: string;
+  region?: string
   /** Default models for each Claude model tier */
   defaultModels: {
-    sonnet: string | null;
-    opus: string | null;
-    haiku: string | null;
-  };
+    sonnet: string | null
+    opus: string | null
+    haiku: string | null
+  }
   /** List of supported model names */
-  supportedModels?: string[];
+  supportedModels?: string[]
   /** Features supported by the provider */
-  features?: string[];
+  features?: string[]
   /** Environment variable name for auth token */
-  authTokenEnv?: string;
+  authTokenEnv?: string
   /** Referral URL to get API key */
-  referralUrl?: string;
+  referralUrl?: string
   /** Documentation URL */
-  documentationUrl?: string;
+  documentationUrl?: string
   /** Additional notes about the provider */
-  notes?: string;
+  notes?: string
   /** Network advice shown alongside provider copy when available */
-  networkAdvice?: string;
+  networkAdvice?: string
 }
 
 /**
  * Legacy hardcoded constants - used as final fallback
  */
-const LEGACY_ZAI_API_URL = 'https://open.bigmodel.cn/api/anthropic';
-const LEGACY_ALIYUN_API_URL = 'https://coding.dashscope.aliyuncs.com/apps/anthropic';
+const LEGACY_ZAI_API_URL = "https://open.bigmodel.cn/api/anthropic"
+const LEGACY_ALIYUN_API_URL = "https://coding.dashscope.aliyuncs.com/apps/anthropic"
 
 /**
  * Embedded backup configurations
@@ -69,145 +69,131 @@ const LEGACY_ALIYUN_API_URL = 'https://coding.dashscope.aliyuncs.com/apps/anthro
  */
 const EMBEDDED_BACKUP: Record<string, ProviderPreset> = {
   zai: {
-    providerId: 'zai',
-    name: '智谱 AI',
-    description: '智谱 AI 提供的 Claude API 兼容服务',
-    category: 'china-providers',
+    providerId: "zai",
+    name: "智谱 AI",
+    description: "智谱 AI 提供的 Claude API 兼容服务",
+    category: "china-providers",
     apiUrl: {
-      codingPlanForAnthropic: 'https://open.bigmodel.cn/api/anthropic'
+      codingPlanForAnthropic: "https://open.bigmodel.cn/api/anthropic",
     },
     recommended: true,
-    region: 'cn',
+    region: "cn",
     defaultModels: {
-      sonnet: 'glm-4.7',
-      opus: 'glm-5',
-      haiku: 'glm-4.5-air'
+      sonnet: "glm-4.7",
+      opus: "glm-5",
+      haiku: "glm-4.5-air",
     },
-    supportedModels: [
-      'glm-4.7',
-      'glm-5',
-      'glm-4.5-air',
-      'qwen3-coder-next',
-      'qwen3-coder-plus'
-    ],
-    features: ['experimental-agent-teams'],
-    authTokenEnv: 'ANTHROPIC_AUTH_TOKEN',
-    referralUrl: 'https://www.bigmodel.cn/claude-code?ic=14BY54APZA',
-    documentationUrl: 'https://open.bigmodel.cn/dev/api',
-    notes: '需要从智谱 AI 平台获取 API Key'
+    supportedModels: ["glm-4.7", "glm-5", "glm-4.5-air", "qwen3-coder-next", "qwen3-coder-plus"],
+    features: ["experimental-agent-teams"],
+    authTokenEnv: "ANTHROPIC_AUTH_TOKEN",
+    referralUrl: "https://www.bigmodel.cn/claude-code?ic=14BY54APZA",
+    documentationUrl: "https://open.bigmodel.cn/dev/api",
+    notes: "需要从智谱 AI 平台获取 API Key",
   },
   aliyun: {
-    providerId: 'aliyun',
-    name: '阿里云 DashScope',
-    description: '阿里云灵积平台提供的 Claude API 兼容服务',
-    category: 'china-providers',
+    providerId: "aliyun",
+    name: "阿里云 DashScope",
+    description: "阿里云灵积平台提供的 Claude API 兼容服务",
+    category: "china-providers",
     apiUrl: {
-      codingPlanForAnthropic: 'https://coding.dashscope.aliyuncs.com/apps/anthropic'
+      codingPlanForAnthropic: "https://coding.dashscope.aliyuncs.com/apps/anthropic",
     },
     recommended: true,
-    region: 'cn',
+    region: "cn",
     defaultModels: {
-      sonnet: 'glm-4.7',
-      opus: 'glm-4.7',
-      haiku: 'glm-4.7'
+      sonnet: "glm-4.7",
+      opus: "glm-4.7",
+      haiku: "glm-4.7",
     },
-    supportedModels: ['glm-4.7'],
-    features: ['experimental-agent-teams'],
-    authTokenEnv: 'ANTHROPIC_AUTH_TOKEN',
-    referralUrl: 'https://www.aliyun.com/benefit/ai/aistar?userCode=vmx5szbq&clubBiz=subTask..12384055..10263..',
-    documentationUrl: 'https://dashscope.aliyun.com',
-    notes: '使用统一的 glm-4.7 模型适用于所有层级'
+    supportedModels: ["glm-4.7"],
+    features: ["experimental-agent-teams"],
+    authTokenEnv: "ANTHROPIC_AUTH_TOKEN",
+    referralUrl: "https://www.aliyun.com/benefit/ai/aistar?userCode=vmx5szbq&clubBiz=subTask..12384055..10263..",
+    documentationUrl: "https://dashscope.aliyun.com",
+    notes: "使用统一的 glm-4.7 模型适用于所有层级",
   },
   anthropic: {
-    providerId: 'anthropic',
-    name: 'Anthropic Official',
-    description: '官方 Anthropic API',
-    category: 'official',
+    providerId: "anthropic",
+    name: "Anthropic Official",
+    description: "官方 Anthropic API",
+    category: "official",
     apiUrl: {
-      codingPlanForAnthropic: 'https://api.anthropic.com'
+      codingPlanForAnthropic: "https://api.anthropic.com",
     },
     recommended: false,
-    region: 'us',
+    region: "us",
     defaultModels: {
       sonnet: null,
       opus: null,
-      haiku: null
+      haiku: null,
     },
-    referralUrl: 'https://console.anthropic.com/',
-    documentationUrl: 'https://docs.anthropic.com/',
-    notes: '使用官方 Claude 模型，用户可自定义选择模型版本'
+    referralUrl: "https://console.anthropic.com/",
+    documentationUrl: "https://docs.anthropic.com/",
+    notes: "使用官方 Claude 模型，用户可自定义选择模型版本",
   },
   minimax: {
-    providerId: 'minimax',
-    name: 'MiniMax',
-    description: 'MiniMax 提供的 Claude API 兼容服务',
-    category: 'china-providers',
+    providerId: "minimax",
+    name: "MiniMax",
+    description: "MiniMax 提供的 Claude API 兼容服务",
+    category: "china-providers",
     apiUrl: {
-      codingPlanForAnthropic: 'https://api.minimaxi.com/anthropic'
+      codingPlanForAnthropic: "https://api.minimaxi.com/anthropic",
     },
     recommended: true,
-    region: 'cn',
+    region: "cn",
     defaultModels: {
-      sonnet: 'MiniMax-M2.5',
-      opus: 'MiniMax-M2.5',
-      haiku: 'MiniMax-M2.5'
+      sonnet: "MiniMax-M2.5",
+      opus: "MiniMax-M2.5",
+      haiku: "MiniMax-M2.5",
     },
-    supportedModels: ['MiniMax-M2.5'],
-    features: ['experimental-agent-teams'],
-    authTokenEnv: 'ANTHROPIC_AUTH_TOKEN',
-    referralUrl: 'https://platform.minimaxi.com/subscribe/coding-plan?code=8wNck4etDM&source=link',
-    documentationUrl: 'https://www.minimaxi.com',
-    notes: '使用统一的 MiniMax-M2.5 模型适用于所有层级'
-  }
-};
+    supportedModels: ["MiniMax-M2.5"],
+    features: ["experimental-agent-teams"],
+    authTokenEnv: "ANTHROPIC_AUTH_TOKEN",
+    referralUrl: "https://platform.minimaxi.com/subscribe/coding-plan?code=8wNck4etDM&source=link",
+    documentationUrl: "https://www.minimaxi.com",
+    notes: "使用统一的 MiniMax-M2.5 模型适用于所有层级",
+  },
+}
 
 /**
  * Custom provider - manually added since it's not in docs presets
  * Allows users to specify their own API endpoint
  */
 const CUSTOM_PROVIDER: ProviderPreset = {
-  providerId: 'custom',
-  name: '自定义 API 端点',
-  description: '用户提供的自定义 API 端点',
-  category: 'custom',
-  apiUrl: { codingPlanForAnthropic: '' },
+  providerId: "custom",
+  name: "自定义 API 端点",
+  description: "用户提供的自定义 API 端点",
+  category: "custom",
+  apiUrl: { codingPlanForAnthropic: "" },
   recommended: false,
   defaultModels: {
     sonnet: null,
     opus: null,
-    haiku: null
+    haiku: null,
   },
   supportedModels: [],
-  notes: '用户需要手动提供 API 端点 URL'
-};
+  notes: "用户需要手动提供 API 端点 URL",
+}
 
 function getLocalizedProviderField(
   language: string | null | undefined,
   providerId: string,
-  field: 'name' | 'description' | 'notes' | 'networkAdvice',
+  field: "name" | "description" | "notes" | "networkAdvice",
   fallback: string | undefined,
 ): string | undefined {
-  const localizedValue = getBuilderMessage(
-    language,
-    `providers:providers.${providerId}.${field}`,
-    undefined,
-    fallback ?? '',
-  ).trim();
+  const localizedValue = getBuilderMessage(language, `providers:providers.${providerId}.${field}`, undefined, fallback ?? "").trim()
 
-  return localizedValue || fallback;
+  return localizedValue || fallback
 }
 
-export function localizeProviderPreset(
-  provider: ProviderPreset,
-  language: string | null | undefined,
-): ProviderPreset {
+export function localizeProviderPreset(provider: ProviderPreset, language: string | null | undefined): ProviderPreset {
   return {
     ...provider,
-    name: getLocalizedProviderField(language, provider.providerId, 'name', provider.name) ?? provider.name,
-    description: getLocalizedProviderField(language, provider.providerId, 'description', provider.description) ?? provider.description,
-    notes: getLocalizedProviderField(language, provider.providerId, 'notes', provider.notes),
-    networkAdvice: getLocalizedProviderField(language, provider.providerId, 'networkAdvice', provider.networkAdvice),
-  };
+    name: getLocalizedProviderField(language, provider.providerId, "name", provider.name) ?? provider.name,
+    description: getLocalizedProviderField(language, provider.providerId, "description", provider.description) ?? provider.description,
+    notes: getLocalizedProviderField(language, provider.providerId, "notes", provider.notes),
+    networkAdvice: getLocalizedProviderField(language, provider.providerId, "networkAdvice", provider.networkAdvice),
+  }
 }
 
 /**
@@ -217,13 +203,13 @@ export function localizeProviderPreset(
  * Implements graceful fallback from remote fetch to embedded backup to legacy.
  */
 export class ProviderConfigLoader {
-  private providers: Map<string, ProviderPreset> = new Map();
-  private initialized = false;
-  private baseUrl: string;
+  private providers: Map<string, ProviderPreset> = new Map()
+  private initialized = false
+  private baseUrl: string
 
   constructor(baseUrl?: string) {
     // Use environment variable override if available, otherwise use default
-    this.baseUrl = baseUrl || import.meta.env.VITE_PRESETS_BASE_URL || 'https://docs.hagicode.com';
+    this.baseUrl = baseUrl || import.meta.env.VITE_PRESETS_BASE_URL || "https://docs.hagicode.com"
   }
 
   /**
@@ -232,31 +218,31 @@ export class ProviderConfigLoader {
    */
   async init(): Promise<void> {
     if (this.initialized) {
-      console.log('[ProviderConfigLoader] Already initialized, skipping');
-      return;
+      console.log("[ProviderConfigLoader] Already initialized, skipping")
+      return
     }
 
     try {
-      const presets = await this.fetchPresets();
+      const presets = await this.fetchPresets()
       if (presets.length > 0) {
-        console.log(`[ProviderConfigLoader] Successfully fetched ${presets.length} providers from docs repository`);
-        presets.forEach(preset => this.providers.set(preset.providerId, preset));
+        console.log(`[ProviderConfigLoader] Successfully fetched ${presets.length} providers from docs repository`)
+        presets.forEach((preset) => this.providers.set(preset.providerId, preset))
       } else {
-        throw new Error('No providers fetched from docs repository');
+        throw new Error("No providers fetched from docs repository")
       }
     } catch (error) {
-      console.warn('[ProviderConfigLoader] Failed to fetch from docs repository, using embedded backup:', error);
+      console.warn("[ProviderConfigLoader] Failed to fetch from docs repository, using embedded backup:", error)
       // Fallback to embedded backup
-      Object.values(EMBEDDED_BACKUP).forEach(preset => {
-        this.providers.set(preset.providerId, preset);
-      });
-      console.log(`[ProviderConfigLoader] Loaded ${this.providers.size} providers from embedded backup`);
+      Object.values(EMBEDDED_BACKUP).forEach((preset) => {
+        this.providers.set(preset.providerId, preset)
+      })
+      console.log(`[ProviderConfigLoader] Loaded ${this.providers.size} providers from embedded backup`)
     }
 
     // Always add custom provider
-    this.addCustomProvider();
+    this.addCustomProvider()
 
-    this.initialized = true;
+    this.initialized = true
   }
 
   /**
@@ -264,26 +250,24 @@ export class ProviderConfigLoader {
    * @returns Promise that resolves to an array of provider presets
    */
   private async fetchPresets(): Promise<ProviderPreset[]> {
-    const presetsUrl = `${this.baseUrl}/presets/claude-code/providers/`;
+    const presetsUrl = `${this.baseUrl}/presets/claude-code/providers/`
 
     // Fetch all available provider files
-    const knownProviders = ['zai', 'aliyun', 'anthropic', 'minimax'];
-    const fetchPromises = knownProviders.map(providerId =>
-      this.fetchProviderPreset(`${presetsUrl}${providerId}.json`)
-    );
+    const knownProviders = ["zai", "aliyun", "anthropic", "minimax"]
+    const fetchPromises = knownProviders.map((providerId) => this.fetchProviderPreset(`${presetsUrl}${providerId}.json`))
 
-    const results = await Promise.allSettled(fetchPromises);
-    const validPresets: ProviderPreset[] = [];
+    const results = await Promise.allSettled(fetchPromises)
+    const validPresets: ProviderPreset[] = []
 
     results.forEach((result, index) => {
-      if (result.status === 'fulfilled' && result.value) {
-        validPresets.push(result.value);
-      } else if (result.status === 'rejected') {
-        console.warn(`[ProviderConfigLoader] Failed to fetch provider ${knownProviders[index]}:`, result.reason);
+      if (result.status === "fulfilled" && result.value) {
+        validPresets.push(result.value)
+      } else if (result.status === "rejected") {
+        console.warn(`[ProviderConfigLoader] Failed to fetch provider ${knownProviders[index]}:`, result.reason)
       }
-    });
+    })
 
-    return validPresets;
+    return validPresets
   }
 
   /**
@@ -293,16 +277,16 @@ export class ProviderConfigLoader {
    */
   private async fetchProviderPreset(url: string): Promise<ProviderPreset | null> {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url)
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`)
       }
 
-      const json = await response.json();
-      return this.transformToInternalFormat(json);
+      const json = await response.json()
+      return this.transformToInternalFormat(json)
     } catch (error) {
-      console.warn(`[ProviderConfigLoader] Failed to fetch ${url}:`, error);
-      return null;
+      console.warn(`[ProviderConfigLoader] Failed to fetch ${url}:`, error)
+      return null
     }
   }
 
@@ -313,56 +297,56 @@ export class ProviderConfigLoader {
    */
   private transformToInternalFormat(json: unknown): ProviderPreset {
     // Validate required fields
-    if (!json || typeof json !== 'object') {
-      throw new Error('Invalid provider data: not an object');
+    if (!json || typeof json !== "object") {
+      throw new Error("Invalid provider data: not an object")
     }
 
-    const data = json as Record<string, unknown>;
+    const data = json as Record<string, unknown>
 
-    if (!data.providerId || typeof data.providerId !== 'string') {
-      throw new Error('Invalid provider data: missing or invalid providerId');
+    if (!data.providerId || typeof data.providerId !== "string") {
+      throw new Error("Invalid provider data: missing or invalid providerId")
     }
 
-    if (!data.name || typeof data.name !== 'string') {
-      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid name`);
+    if (!data.name || typeof data.name !== "string") {
+      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid name`)
     }
 
-    if (!data.apiUrl || typeof data.apiUrl !== 'object') {
-      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid apiUrl`);
+    if (!data.apiUrl || typeof data.apiUrl !== "object") {
+      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid apiUrl`)
     }
 
-    const apiUrl = data.apiUrl as Record<string, unknown>;
+    const apiUrl = data.apiUrl as Record<string, unknown>
     if (!apiUrl.codingPlanForAnthropic) {
-      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid apiUrl.codingPlanForAnthropic`);
+      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid apiUrl.codingPlanForAnthropic`)
     }
 
     // Extract defaultModels with proper typing
-    const defaultModels = (data.defaultModels || {}) as Record<string, unknown>;
+    const defaultModels = (data.defaultModels || {}) as Record<string, unknown>
 
     // Construct provider preset with defaults for optional fields
     return {
       providerId: data.providerId as string,
       name: data.name as string,
-      description: (data.description as string) || '',
-      category: (data.category as string) || 'other',
+      description: (data.description as string) || "",
+      category: (data.category as string) || "other",
       apiUrl: {
-        codingPlanForAnthropic: (apiUrl.codingPlanForAnthropic as string)
+        codingPlanForAnthropic: apiUrl.codingPlanForAnthropic as string,
       },
       recommended: data.recommended === true,
       region: data.region as string | undefined,
       defaultModels: {
         sonnet: (defaultModels.sonnet as string | null) ?? null,
         opus: (defaultModels.opus as string | null) ?? null,
-        haiku: (defaultModels.haiku as string | null) ?? null
+        haiku: (defaultModels.haiku as string | null) ?? null,
       },
-      supportedModels: Array.isArray(data.supportedModels) ? data.supportedModels as string[] : undefined,
-      features: Array.isArray(data.features) ? data.features as string[] : undefined,
+      supportedModels: Array.isArray(data.supportedModels) ? (data.supportedModels as string[]) : undefined,
+      features: Array.isArray(data.features) ? (data.features as string[]) : undefined,
       authTokenEnv: data.authTokenEnv as string | undefined,
       referralUrl: data.referralUrl as string | undefined,
       documentationUrl: data.documentationUrl as string | undefined,
       notes: data.notes as string | undefined,
       networkAdvice: data.networkAdvice as string | undefined,
-    };
+    }
   }
 
   /**
@@ -370,7 +354,7 @@ export class ProviderConfigLoader {
    * Custom provider is manually constructed since it's not in docs presets
    */
   private addCustomProvider(): void {
-    this.providers.set(CUSTOM_PROVIDER.providerId, { ...CUSTOM_PROVIDER });
+    this.providers.set(CUSTOM_PROVIDER.providerId, { ...CUSTOM_PROVIDER })
   }
 
   /**
@@ -380,31 +364,31 @@ export class ProviderConfigLoader {
    */
   getAllProviders(): ProviderPreset[] {
     if (!this.initialized) {
-      console.warn('[ProviderConfigLoader] Not initialized, returning empty array');
-      return [];
+      console.warn("[ProviderConfigLoader] Not initialized, returning empty array")
+      return []
     }
 
     // Define the recommended order for providers
-    const recommendedOrder = ['zai', 'minimax', 'aliyun'];
+    const recommendedOrder = ["zai", "minimax", "aliyun"]
 
     return Array.from(this.providers.values()).sort((a, b) => {
       // Both recommended - use the defined order
-      if (a.recommended && b.recommended && a.providerId !== 'custom' && b.providerId !== 'custom') {
-        const aIndex = recommendedOrder.indexOf(a.providerId);
-        const bIndex = recommendedOrder.indexOf(b.providerId);
-        if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex;
-        if (aIndex !== -1) return -1;
-        if (bIndex !== -1) return 1;
+      if (a.recommended && b.recommended && a.providerId !== "custom" && b.providerId !== "custom") {
+        const aIndex = recommendedOrder.indexOf(a.providerId)
+        const bIndex = recommendedOrder.indexOf(b.providerId)
+        if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex
+        if (aIndex !== -1) return -1
+        if (bIndex !== -1) return 1
       }
       // Recommended first
-      if (a.recommended && !b.recommended) return -1;
-      if (!a.recommended && b.recommended) return 1;
+      if (a.recommended && !b.recommended) return -1
+      if (!a.recommended && b.recommended) return 1
       // Custom always last
-      if (a.providerId === 'custom') return 1;
-      if (b.providerId === 'custom') return -1;
+      if (a.providerId === "custom") return 1
+      if (b.providerId === "custom") return -1
       // Then alphabetically by name for non-recommended
-      return a.name.localeCompare(b.name, 'zh-CN');
-    });
+      return a.name.localeCompare(b.name, "zh-CN")
+    })
   }
 
   /**
@@ -414,11 +398,11 @@ export class ProviderConfigLoader {
    */
   getProviderById(providerId: string): ProviderPreset | undefined {
     if (!this.initialized) {
-      console.warn('[ProviderConfigLoader] Not initialized');
-      return undefined;
+      console.warn("[ProviderConfigLoader] Not initialized")
+      return undefined
     }
 
-    return this.providers.get(providerId);
+    return this.providers.get(providerId)
   }
 
   /**
@@ -427,19 +411,19 @@ export class ProviderConfigLoader {
    */
   getRecommendedProvider(): ProviderPreset | undefined {
     if (!this.initialized) {
-      console.warn('[ProviderConfigLoader] Not initialized');
-      return undefined;
+      console.warn("[ProviderConfigLoader] Not initialized")
+      return undefined
     }
 
     // Find the first provider marked as recommended
     for (const provider of this.providers.values()) {
-      if (provider.recommended && provider.providerId !== 'custom') {
-        return provider;
+      if (provider.recommended && provider.providerId !== "custom") {
+        return provider
       }
     }
 
     // Fallback to zai if no provider is recommended
-    return this.providers.get('zai');
+    return this.providers.get("zai")
   }
 
   /**
@@ -447,7 +431,7 @@ export class ProviderConfigLoader {
    * @returns True if initialized, false otherwise
    */
   isReady(): boolean {
-    return this.initialized;
+    return this.initialized
   }
 
   /**
@@ -455,14 +439,14 @@ export class ProviderConfigLoader {
    * @returns The base URL
    */
   getBaseUrl(): string {
-    return this.baseUrl;
+    return this.baseUrl
   }
 }
 
 /**
  * Singleton instance of the provider config loader
  */
-let loaderInstance: ProviderConfigLoader | null = null;
+let loaderInstance: ProviderConfigLoader | null = null
 
 /**
  * Get or create the singleton provider config loader instance
@@ -471,9 +455,9 @@ let loaderInstance: ProviderConfigLoader | null = null;
  */
 export function getProviderConfigLoader(baseUrl?: string): ProviderConfigLoader {
   if (!loaderInstance) {
-    loaderInstance = new ProviderConfigLoader(baseUrl);
+    loaderInstance = new ProviderConfigLoader(baseUrl)
   }
-  return loaderInstance;
+  return loaderInstance
 }
 
 /**
@@ -482,8 +466,8 @@ export function getProviderConfigLoader(baseUrl?: string): ProviderConfigLoader 
  * @returns Promise that resolves when initialization is complete
  */
 export async function initializeProviderConfig(baseUrl?: string): Promise<void> {
-  const loader = getProviderConfigLoader(baseUrl);
-  await loader.init();
+  const loader = getProviderConfigLoader(baseUrl)
+  await loader.init()
 }
 
 /**
@@ -491,8 +475,8 @@ export async function initializeProviderConfig(baseUrl?: string): Promise<void> 
  * @returns Array of provider presets
  */
 export function getAllProviders(): ProviderPreset[] {
-  const loader = getProviderConfigLoader();
-  return loader.getAllProviders();
+  const loader = getProviderConfigLoader()
+  return loader.getAllProviders()
 }
 
 /**
@@ -501,8 +485,8 @@ export function getAllProviders(): ProviderPreset[] {
  * @returns The provider preset or undefined
  */
 export function getProviderById(providerId: string): ProviderPreset | undefined {
-  const loader = getProviderConfigLoader();
-  return loader.getProviderById(providerId);
+  const loader = getProviderConfigLoader()
+  return loader.getProviderById(providerId)
 }
 
 /**
@@ -510,8 +494,8 @@ export function getProviderById(providerId: string): ProviderPreset | undefined 
  * @returns The recommended provider or undefined
  */
 export function getRecommendedProvider(): ProviderPreset | undefined {
-  const loader = getProviderConfigLoader();
-  return loader.getRecommendedProvider();
+  const loader = getProviderConfigLoader()
+  return loader.getRecommendedProvider()
 }
 
 /**
@@ -519,9 +503,9 @@ export function getRecommendedProvider(): ProviderPreset | undefined {
  * @returns True if initialized
  */
 export function isProviderConfigReady(): boolean {
-  const loader = getProviderConfigLoader();
-  return loader.isReady();
+  const loader = getProviderConfigLoader()
+  return loader.isReady()
 }
 
 // Re-export for backward compatibility
-export { LEGACY_ZAI_API_URL, LEGACY_ALIYUN_API_URL };
+export { LEGACY_ZAI_API_URL, LEGACY_ALIYUN_API_URL }

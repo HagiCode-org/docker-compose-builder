@@ -1,8 +1,8 @@
-import type { DockerComposeConfig } from '@/lib/docker-compose/types';
+import type { DockerComposeConfig } from "@/lib/docker-compose/types"
 
 export function renderCaddyfileTemplate(config: DockerComposeConfig): string {
-  const host = config.lanIp || '127.0.0.1';
-  const listener = config.httpsPort === '443' ? host : `${host}:${config.httpsPort}`;
+  const host = config.lanIp || "127.0.0.1"
+  const listener = config.httpsPort === "443" ? host : `${host}:${config.httpsPort}`
 
   return `# Auto-generated Caddyfile for Hagicode HTTPS
 ${listener} {
@@ -18,5 +18,5 @@ ${listener} {
     header_up X-Forwarded-Proto {scheme}
   }
 }
-`;
+`
 }

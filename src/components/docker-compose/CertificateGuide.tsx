@@ -1,30 +1,24 @@
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { ChevronDown, ChevronUp, ShieldCheck, X } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { ChevronDown, ChevronUp, ShieldCheck, X } from "lucide-react"
+import { useTranslation } from "react-i18next"
 
 interface CertificateGuideProps {
-  title: string;
-  description: string;
-  detailsLabel: string;
-  docsHref: string;
-  docsLabel: string;
+  title: string
+  description: string
+  detailsLabel: string
+  docsHref: string
+  docsLabel: string
 }
 
-export function CertificateGuide({
-  title,
-  description,
-  detailsLabel,
-  docsHref,
-  docsLabel,
-}: CertificateGuideProps) {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+export function CertificateGuide({ title, description, detailsLabel, docsHref, docsLabel }: CertificateGuideProps) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
 
   if (dismissed) {
-    return null;
+    return null
   }
 
   return (
@@ -50,9 +44,9 @@ export function CertificateGuide({
         </CollapsibleTrigger>
         <CollapsibleContent>
           <div className="text-xs text-muted-foreground space-y-1 mt-1">
-            <p>{t('docker-compose:configForm.certificateStep1')}</p>
-            <p>{t('docker-compose:configForm.certificateStep2')}</p>
-            <p>{t('docker-compose:configForm.certificateStep3')}</p>
+            <p>{t("docker-compose:configForm.certificateStep1")}</p>
+            <p>{t("docker-compose:configForm.certificateStep2")}</p>
+            <p>{t("docker-compose:configForm.certificateStep3")}</p>
             <a className="text-primary underline" href={docsHref} target="_blank" rel="noopener noreferrer">
               {docsLabel}
             </a>
@@ -60,5 +54,5 @@ export function CertificateGuide({
         </CollapsibleContent>
       </Collapsible>
     </div>
-  );
+  )
 }
