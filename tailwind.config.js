@@ -1,10 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ["class"],
-  content: [
-    './src/**/*.{ts,tsx}',
-    './index.html',
-  ],
+  content: ["./src/**/*.{ts,tsx}", "./index.html"],
   prefix: "",
   theme: {
     container: {
@@ -16,23 +13,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: [
-          '"Microsoft YaHei"',
-          '"Microsoft JhengHei"',
-          '"PingFang SC"',
-          '"Hiragino Sans GB"',
-          '"WenQuanYi Micro Hei"',
-          '"Noto Sans CJK SC"',
-          '"Noto Sans Variable"',
-          'sans-serif',
-        ],
-        mono: [
-          '"JetBrains Mono"',
-          '"Consolas"',
-          '"Monaco"',
-          '"Courier New"',
-          'monospace',
-        ],
+        sans: ['"Microsoft YaHei"', '"Microsoft JhengHei"', '"PingFang SC"', '"Hiragino Sans GB"', '"WenQuanYi Micro Hei"', '"Noto Sans CJK SC"', '"Noto Sans Variable"', "sans-serif"],
+        mono: ['"JetBrains Mono"', '"Consolas"', '"Monaco"', '"Courier New"', "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -123,8 +105,8 @@ export default {
           "100%": { transform: "translateY(0)", opacity: "1" },
         },
         "game-chart-enter": {
-          "from": { opacity: "0", transform: "scaleX(0)" },
-          "to": { opacity: "1", transform: "scaleX(1)" },
+          from: { opacity: "0", transform: "scaleX(0)" },
+          to: { opacity: "1", transform: "scaleX(1)" },
         },
         /* Micro-interactions */
         "game-button-press": {
@@ -166,7 +148,5 @@ export default {
       },
     },
   },
-  plugins: [
-    require("tailwindcss-animate"),
-  ],
+  plugins: [require("tailwindcss-animate")],
 }

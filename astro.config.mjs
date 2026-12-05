@@ -1,19 +1,17 @@
-import path from "node:path";
+import path from "node:path"
 
-import react from "@astrojs/react";
-import { hagilight } from "@hagicode/hagilight/integration";
-import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import react from "@astrojs/react"
+import { hagilight } from "@hagicode/hagilight/integration"
+import tailwindcss from "@tailwindcss/vite"
+import { defineConfig } from "astro/config"
 
-import { SUPPORTED_BUILDER_LANGUAGE_CODES } from "./src/i18n/config.ts";
+import { SUPPORTED_BUILDER_LANGUAGE_CODES } from "./src/i18n/config.ts"
 
-const base = process.env.VITE_BASE_PATH || "/";
+const base = process.env.VITE_BASE_PATH || "/"
 
 // `/rss.xml` always serves the English feed (`root`); every other builder
 // language is published as `/rss.<language>.xml`.
-const rssLocales = Object.fromEntries(
-  SUPPORTED_BUILDER_LANGUAGE_CODES.map((lang) => [lang === "en-US" ? "root" : lang, { lang }]),
-);
+const rssLocales = Object.fromEntries(SUPPORTED_BUILDER_LANGUAGE_CODES.map((lang) => [lang === "en-US" ? "root" : lang, { lang }]))
 
 export default defineConfig({
   site: "https://builder.hagicode.com",
@@ -37,4 +35,4 @@ export default defineConfig({
   build: {
     outDir: "./dist",
   },
-});
+})
