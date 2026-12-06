@@ -41,6 +41,7 @@ Requires Node.js `>=24`. `dev`, `build`, and `test` run `prepare:i18n` first. Te
 - `src/components/SiteChrome.astro`: hagilight default Footer + PromotoBanner (footer is pre-rendered per locale; keep exactly one live `<footer>`)
 - `scripts/`: repo-level helpers (`check-static-output.mjs` verifies the built Astro output)
 - `.github/workflows/deploy-gh-pages.yml`: on push to `main`, builds and publishes `dist/` plus `.github/gh-pages/esa.jsonc` to `gh-pages` (`builder.hagicode.com`); this workflow is the only supported production publication path
+- `.gitea/workflows/sync-main.yml`: NAS job that keeps GitHub's `main` following the NAS `main` (fast-forward only); the `gh-pages` branch is GitHub-only and is left alone
 
 ## Agent Guidelines
 
@@ -50,6 +51,7 @@ Requires Node.js `>=24`. `dev`, `build`, and `test` run `prepare:i18n` first. Te
 - Keep `@hagicode/hagilight` and `@hagicode/hagilight-core` on the same exact version; do not re-add inline analytics scripts or a hand-maintained `public/robots.txt` (hagilight generates robots and the sitemap index).
 - CI (`.github/workflows/ci.yml`, on PRs) runs `pnpm install`, `pnpm run check:registry`, snapshot-file check, `pnpm run build`, `pnpm run test:static-output`, `pnpm test`, and a guard that bans Azure ACR tokens in `src`/READMEs; keep those passing.
 - Prefer composable UI changes on top of the existing React, Tailwind, and shadcn-style patterns.
+- Workflow form `local-hub-source` (see `hagi:repo-workflow`): commit on `main` and `git push origin main` to the NAS, which relays to GitHub. Never push to the GitHub remote directly, and never force-push.
 
 ## References
 

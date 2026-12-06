@@ -21,7 +21,7 @@ A web form that generates a ready-to-use Docker Compose configuration for deploy
 - **Local Storage Persistence**: Configuration saved to localStorage for convenience
 - **One-Click Copy/Download**: Copy generated YAML to clipboard or download as file
 - **Caddyfile Copy Workflow**: Preview and copy Caddyfile (no file download)
-- **Multi-language Support**: Internationalization (i18n) with English and Chinese support
+- **Multi-language Support**: Internationalization (i18n) in ten languages: English, Simplified and Traditional Chinese, Japanese, Korean, German, French, Spanish, Portuguese, and Russian
 
 ## Quick Start
 
@@ -139,6 +139,20 @@ The generator creates a complete `docker-compose.yml` file with:
 - Environment variables
 - SQLite connection settings stored inside the `hagicode` service
 - Explicit Claude, Codex, and OpenCode executor branches when those capabilities are enabled
+
+## Development
+
+Requires Node.js 24+ and pnpm (pinned in `package.json`; run `corepack enable` once).
+
+```bash
+pnpm install
+pnpm run dev         # Astro dev server, listening on all interfaces
+pnpm run build       # type checks, production build and static-output check
+pnpm test            # unit, BDD, snapshot and hydration tests
+pnpm run i18n:check  # hagi18n audit and generated-resource check
+```
+
+Testing details are in [TESTING.md](./TESTING.md); the i18n workflow is in [docs/i18n-hagi18n.md](./docs/i18n-hagi18n.md).
 
 ## Browser Support
 
