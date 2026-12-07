@@ -23,18 +23,13 @@ export function useClarityConsent() {
 
 // Hook to get Clarity status
 export function useClarityStatus() {
-  const [status, setStatus] = useState<{ isActive: boolean; config: ClarityConfig | null }>({
-    isActive: false,
-    config: null,
-  })
-
-  useEffect(() => {
+  const [status] = useState<{ isActive: boolean; config: ClarityConfig | null }>(() => {
     const service = ClarityService.getInstance()
-    setStatus({
+    return {
       isActive: service.isActive(),
       config: service.getConfig(),
-    })
-  }, [])
+    }
+  })
 
   return status
 }
