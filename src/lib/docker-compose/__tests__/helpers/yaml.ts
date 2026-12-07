@@ -1,13 +1,31 @@
 import yaml from "js-yaml"
 
+/** Loose shape of a parsed compose file; only the keys these helpers read are typed. */
+export interface ParsedCompose {
+  services?: Record<string, ComposeService | undefined>
+  networks?: Record<string, unknown>
+  volumes?: Record<string, unknown>
+  [key: string]: unknown
+}
+
+export interface ComposeService {
+  image?: string
+  container_name?: string
+  ports?: string[]
+  environment?: Record<string, unknown>
+  volumes?: string[]
+  networks?: unknown
+  [key: string]: unknown
+}
+
 /**
  * 解析 Docker Compose YAML 字符串
  * @param yamlString YAML 字符串
  * @returns 解析后的对象
  */
-export function parseDockerComposeYAML(yamlString: string) {
+export function parseDockerComposeYAML(yamlString: string): ParsedCompose {
   try {
-    return yaml.load(yamlString) as any
+    return yaml.load(yamlString) as ParsedCompose
   } catch (error) {
     throw new Error(`Invalid YAML: ${error}`)
   }
@@ -21,7 +39,7 @@ export function parseDockerComposeYAML(yamlString: string) {
 export function validateDockerComposeStructure(yamlString: string): {
   valid: boolean
   errors: string[]
-  parsed?: any
+  parsed?: ParsedCompose
 } {
   const errors: string[] = []
 
@@ -153,7 +171,7 @@ export function hasVolume(yamlString: string, volumeName: string): boolean {
     const parsed = parseDockerComposeYAML(yamlString)
     // 在 Docker Compose 中，空卷声明（如 "postgres-data:"）会被 js-yaml 解析为 null
     // 所以我们需要检查键是否存在，而不是值是否为真值
-    return parsed.volumes && Object.prototype.hasOwnProperty.call(parsed.volumes, volumeName)
+    return Boolean(parsed.volumes) && Object.prototype.hasOwnProperty.call(parsed.volumes, volumeName)
   } catch {
     return false
   }
