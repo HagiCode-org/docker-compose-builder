@@ -49,4 +49,4 @@ function ButtonGroupSeparator({ className, orientation = "vertical", ...props }:
   )
 }
 
-export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants }
+export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText }

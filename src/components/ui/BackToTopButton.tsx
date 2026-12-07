@@ -92,11 +92,6 @@ export const BackToTopButton: React.FC<BackToTopButtonProps> = ({ containerRef, 
     })
   }
 
-  // Don't render button if container ref is not available
-  if (!containerRef.current) {
-    return null
-  }
-
   return (
     <Button
       size="icon"

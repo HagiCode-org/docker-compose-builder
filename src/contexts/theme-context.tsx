@@ -1,13 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useSyncExternalStore } from "react"
+import { ThemeContext, type Theme } from "@/contexts/use-theme"
 
-type Theme = "light" | "dark"
-
-interface ThemeContextType {
-  theme: Theme
-  setTheme: (theme: Theme) => void
-}
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 const THEME_CHANGE_EVENT = "hagicode:theme-changed"
 let sessionTheme: Theme | null = null
 
@@ -64,12 +57,4 @@ export function ThemeProvider({ children, defaultTheme = "dark" }: { children: R
   }
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext)
-
-  if (context === undefined) throw new Error("useTheme must be used within a ThemeProvider")
-
-  return context
 }

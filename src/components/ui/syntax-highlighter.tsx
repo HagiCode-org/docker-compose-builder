@@ -1,8 +1,5 @@
 import React from "react"
-// Deployment builds may skip the optional DefinitelyTyped package for this library.
-// @ts-ignore
 import { Prism as SyntaxHighlighterLib } from "react-syntax-highlighter"
-// @ts-ignore
 import { oneDark, oneLight } from "react-syntax-highlighter/dist/esm/styles/prism"
 
 interface SyntaxHighlighterProps {

@@ -12,7 +12,7 @@ import { SyntaxHighlighter } from "@/components/ui/syntax-highlighter"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
-import { useTheme } from "@/contexts/theme-context"
+import { useTheme } from "@/contexts/use-theme"
 import { cn } from "@/lib/utils"
 import { isWorkspaceExportReady, type WorkspaceSection, type WorkspaceSectionId } from "@/components/docker-compose/layout/workspaceSections"
 

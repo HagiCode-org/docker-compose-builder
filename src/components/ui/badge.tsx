@@ -29,4 +29,4 @@ function Badge({ className, variant = "default", asChild = false, ...props }: Re
   return <Comp data-slot="badge" data-variant={variant} className={cn(badgeVariants({ variant }), className)} {...props} />
 }
 
-export { Badge, badgeVariants }
+export { Badge }
