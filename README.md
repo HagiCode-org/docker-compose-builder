@@ -154,6 +154,17 @@ pnpm run i18n:check  # hagi18n audit and generated-resource check
 
 Testing details are in [TESTING.md](./TESTING.md); the i18n workflow is in [docs/i18n-hagi18n.md](./docs/i18n-hagi18n.md).
 
+## Project Layout
+
+```text
+src/components/          UI and interaction components (Astro / React)
+src/lib/docker-compose/  generator, validation, defaults and core types
+src/i18n/locales/        UI copy (hagi18n), <locale>/<namespace>.yml
+src/__tests__/           hydration integration tests
+scripts/                 repo helpers, e.g. check-static-output.mjs
+verify.config.json       snapshot-verification settings (see TESTING.md)
+```
+
 ## Browser Support
 
 - Chrome/Edge (latest)
