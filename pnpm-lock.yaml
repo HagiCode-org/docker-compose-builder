@@ -178,6 +178,7 @@ catalogs:
       version: 5.1.2
 
 overrides:
+  cross-spawn@^7.0.0: ^7.1.0
   proxy-addr: ^2.0.8
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.0
   vitest@*: 5.1.2
@@ -3152,8 +3153,8 @@ packages:
   crc@0.2.0:
     resolution: {integrity: sha512-LFlOXOW6KT46bjpUevoixE6UQVdm9wMwCrR4JHxg4LJ+9COF7efwTdVMRXrSlNXYmUQgtAcHsWa0VgKBiQZmMQ==}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crossws@0.3.5:
@@ -3409,7 +3410,7 @@ packages:
       express: '>= 4.11'
 
   express@3.0.0-rc2:
-    resolution: {integrity: sha512-lp8LQWLzVBQHBp20GgpHp+ScBNwl70W1oYwbLZ8hcmq1OeqO3HnW2yTmFdrJIiXcE3i7487H10M929bhWBorHQ==, tarball: https://registry.npmjs.org/express/-/express-3.0.0rc2.tgz}
+    resolution: {integrity: sha512-lp8LQWLzVBQHBp20GgpHp+ScBNwl70W1oYwbLZ8hcmq1OeqO3HnW2yTmFdrJIiXcE3i7487H10M929bhWBorHQ==, tarball: http://truenas.local:30451/repository/npm-proxy/express/-/express-3.0.0rc2.tgz}
     deprecated: No longer maintained. Please upgrade to a stable version.
     hasBin: true
 
@@ -3589,6 +3590,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globals@16.5.0:
     resolution: {integrity: sha512-c/c15i26VrJ4IRt5Z89DnIzCGDn9EcebibhAOjw5ibqEHsE1wLUgkPn9RDmNcUKyU87GeaL633nyJ+pplFR2ZQ==}
@@ -6310,7 +6312,7 @@ snapshots:
       ajv-formats: 3.0.1
       content-type: 1.0.5
       cors: 2.8.6
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       eventsource: 3.0.7
       eventsource-parser: 3.0.6
       express: 5.2.1(supports-color@7.2.0)
@@ -8158,7 +8160,7 @@ snapshots:
 
   crc@0.2.0: {}
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -8355,7 +8357,7 @@ snapshots:
 
   execa@5.1.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -8368,7 +8370,7 @@ snapshots:
   execa@9.6.1:
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       figures: 6.1.0
       get-stream: 9.0.1
       human-signals: 8.0.1
