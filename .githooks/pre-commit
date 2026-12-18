@@ -1,0 +1,6 @@
+#!/bin/sh
+# Block commits that carry a private-mirror URL (for example a local proxy tarball that a local
+# `pnpm install` wrote into pnpm-lock.yaml). CI runs the same check; this catches it before the push.
+# Enabled by `pnpm install` (the `prepare` script sets core.hooksPath to .githooks).
+root=$(git rev-parse --show-toplevel) || exit 1
+exec node "$root/scripts/check-registry-neutrality.mjs" --root "$root"

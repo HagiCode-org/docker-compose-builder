@@ -27,6 +27,8 @@ pnpm run lint
 pnpm run i18n:check           # hagi18n audit + doctor + generated-resource check
 ```
 
+`pnpm install` sets `core.hooksPath` to `.githooks`; its `pre-commit` runs `scripts/check-registry-neutrality.mjs`, so a lockfile with a local-mirror tarball (a local `pnpm install` can write one) cannot be committed. Run `pnpm run check:registry` to check by hand.
+
 Requires Node.js `>=24`. `dev`, `build`, and `test` run `prepare:i18n` first. Testing details: `TESTING.md`; i18n workflow: `docs/i18n-hagi18n.md`.
 
 ## Key Paths
