@@ -327,8 +327,8 @@ importers:
         specifier: ^7.0.0
         version: 7.0.0(@types/node@24.12.0)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(@volar/typescript@2.4.28(typescript@6.0.3))(jiti@2.6.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1)
       '@hagicode/hagi18n':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.3.4
+        version: 0.3.4
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -871,8 +871,8 @@ packages:
   '@fontsource/jetbrains-mono@5.2.8':
     resolution: {integrity: sha512-6w8/SG4kqvIMu7xd7wt6x3idn1Qux3p9N62s6G3rfldOUYHpWcc2FKrqf+Vo44jRvqWj2oAtTHrZXEP23oSKwQ==}
 
-  '@hagicode/hagi18n@0.3.3':
-    resolution: {integrity: sha512-EodZQ89yfghu4+1SF9tFsR9h2BDOc4nEZoZTwz1BPCv3dXoX9pHqVeA1LusifIJFcXECJvMQqxLDpN98nQxUIg==}
+  '@hagicode/hagi18n@0.3.4':
+    resolution: {integrity: sha512-MvH6IHCzcr/TYaV7PXx77p/Gj5NqzkZ3tVF8zIPjE6f8Kgvmpb+wEl+LuQ4Z0dQ20AHSlrgGKUQCQz0vZQmnKg==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
@@ -6128,7 +6128,7 @@ snapshots:
 
   '@fontsource/jetbrains-mono@5.2.8': {}
 
-  '@hagicode/hagi18n@0.3.3':
+  '@hagicode/hagi18n@0.3.4':
     dependencies:
       '@types/js-yaml': 4.0.9
       commander: 14.0.3
