@@ -1,18 +1,16 @@
 /**
  * Provider Configuration Loader
  *
- * Fetches and manages provider configurations from the docs repository.
- * Implements a three-tier fallback strategy:
- * 1. Try to fetch from docs repository (https://docs.hagicode.com/presets/claude-code/providers/)
- * 2. If fetch fails, use embedded backup configuration
- * 3. If that fails, use legacy hardcoded constants
+ * Provides the built-in list of Anthropic-compatible API providers.
+ * Only the endpoint and display metadata are kept here: the Builder does not
+ * choose or pre-fill specific models, and nothing is fetched from a remote
+ * presets site.
  */
 
 import { getBuilderMessage } from "@/i18n/resources"
 
 /**
  * Provider Preset Configuration Interface
- * Matches the JSON structure from the docs repository
  */
 export interface ProviderPreset {
   /** Unique identifier for the provider */
@@ -31,16 +29,6 @@ export interface ProviderPreset {
   recommended: boolean
   /** Provider region (e.g., 'cn', 'us') */
   region?: string
-  /** Default models for each Claude model tier */
-  defaultModels: {
-    sonnet: string | null
-    opus: string | null
-    haiku: string | null
-  }
-  /** List of supported model names */
-  supportedModels?: string[]
-  /** Features supported by the provider */
-  features?: string[]
   /** Environment variable name for auth token */
   authTokenEnv?: string
   /** Referral URL to get API key */
@@ -60,14 +48,10 @@ const LEGACY_ZAI_API_URL = "https://open.bigmodel.cn/api/anthropic"
 const LEGACY_ALIYUN_API_URL = "https://coding.dashscope.aliyuncs.com/apps/anthropic"
 
 /**
- * Embedded backup configurations
- * These are copied from the docs repository to ensure the app works offline
- * or when the docs site is temporarily unavailable.
- *
- * IMPORTANT: When adding new providers to docs, update this backup data.
- * See documentation for synchronization process.
+ * Built-in provider presets.
+ * The list is bundled with the app, so it works offline and needs no remote site.
  */
-const EMBEDDED_BACKUP: Record<string, ProviderPreset> = {
+const BUILT_IN_PROVIDERS: Record<string, ProviderPreset> = {
   zai: {
     providerId: "zai",
     name: "智谱 AI",
@@ -78,13 +62,6 @@ const EMBEDDED_BACKUP: Record<string, ProviderPreset> = {
     },
     recommended: true,
     region: "cn",
-    defaultModels: {
-      sonnet: "glm-4.7",
-      opus: "glm-5",
-      haiku: "glm-4.5-air",
-    },
-    supportedModels: ["glm-4.7", "glm-5", "glm-4.5-air", "qwen3-coder-next", "qwen3-coder-plus"],
-    features: ["experimental-agent-teams"],
     authTokenEnv: "ANTHROPIC_AUTH_TOKEN",
     referralUrl: "https://www.bigmodel.cn/claude-code?ic=14BY54APZA",
     documentationUrl: "https://open.bigmodel.cn/dev/api",
@@ -100,17 +77,10 @@ const EMBEDDED_BACKUP: Record<string, ProviderPreset> = {
     },
     recommended: true,
     region: "cn",
-    defaultModels: {
-      sonnet: "glm-4.7",
-      opus: "glm-4.7",
-      haiku: "glm-4.7",
-    },
-    supportedModels: ["glm-4.7"],
-    features: ["experimental-agent-teams"],
     authTokenEnv: "ANTHROPIC_AUTH_TOKEN",
     referralUrl: "https://www.aliyun.com/benefit/ai/aistar?userCode=vmx5szbq&clubBiz=subTask..12384055..10263..",
     documentationUrl: "https://dashscope.aliyun.com",
-    notes: "使用统一的 glm-4.7 模型适用于所有层级",
+    notes: "需要从阿里云 DashScope 获取 API Key",
   },
   anthropic: {
     providerId: "anthropic",
@@ -122,11 +92,6 @@ const EMBEDDED_BACKUP: Record<string, ProviderPreset> = {
     },
     recommended: false,
     region: "us",
-    defaultModels: {
-      sonnet: null,
-      opus: null,
-      haiku: null,
-    },
     referralUrl: "https://console.anthropic.com/",
     documentationUrl: "https://docs.anthropic.com/",
     notes: "使用官方 Claude 模型，用户可自定义选择模型版本",
@@ -141,17 +106,10 @@ const EMBEDDED_BACKUP: Record<string, ProviderPreset> = {
     },
     recommended: true,
     region: "cn",
-    defaultModels: {
-      sonnet: "MiniMax-M2.5",
-      opus: "MiniMax-M2.5",
-      haiku: "MiniMax-M2.5",
-    },
-    supportedModels: ["MiniMax-M2.5"],
-    features: ["experimental-agent-teams"],
     authTokenEnv: "ANTHROPIC_AUTH_TOKEN",
     referralUrl: "https://platform.minimaxi.com/subscribe/coding-plan?code=8wNck4etDM&source=link",
     documentationUrl: "https://www.minimaxi.com",
-    notes: "使用统一的 MiniMax-M2.5 模型适用于所有层级",
+    notes: "需要从 MiniMax 平台获取 API Key",
   },
 }
 
@@ -166,12 +124,6 @@ const CUSTOM_PROVIDER: ProviderPreset = {
   category: "custom",
   apiUrl: { codingPlanForAnthropic: "" },
   recommended: false,
-  defaultModels: {
-    sonnet: null,
-    opus: null,
-    haiku: null,
-  },
-  supportedModels: [],
   notes: "用户需要手动提供 API 端点 URL",
 }
 
@@ -200,153 +152,23 @@ export function localizeProviderPreset(provider: ProviderPreset, language: strin
  * Provider Configuration Loader Class
  *
  * Manages provider configuration loading, caching, and querying.
- * Implements graceful fallback from remote fetch to embedded backup to legacy.
+ * Serves the built-in provider list.
  */
 export class ProviderConfigLoader {
   private providers: Map<string, ProviderPreset> = new Map()
   private initialized = false
-  private baseUrl: string
-
-  constructor(baseUrl?: string) {
-    // Use environment variable override if available, otherwise use default
-    this.baseUrl = baseUrl || import.meta.env.VITE_PRESETS_BASE_URL || "https://docs.hagicode.com"
-  }
 
   /**
-   * Initialize the loader by fetching provider configurations
-   * @returns Promise that resolves when initialization is complete
+   * Initialize the loader with the built-in providers
    */
   async init(): Promise<void> {
-    if (this.initialized) {
-      console.log("[ProviderConfigLoader] Already initialized, skipping")
-      return
-    }
+    if (this.initialized) return
 
-    try {
-      const presets = await this.fetchPresets()
-      if (presets.length > 0) {
-        console.log(`[ProviderConfigLoader] Successfully fetched ${presets.length} providers from docs repository`)
-        presets.forEach((preset) => this.providers.set(preset.providerId, preset))
-      } else {
-        throw new Error("No providers fetched from docs repository")
-      }
-    } catch (error) {
-      console.warn("[ProviderConfigLoader] Failed to fetch from docs repository, using embedded backup:", error)
-      // Fallback to embedded backup
-      Object.values(EMBEDDED_BACKUP).forEach((preset) => {
-        this.providers.set(preset.providerId, preset)
-      })
-      console.log(`[ProviderConfigLoader] Loaded ${this.providers.size} providers from embedded backup`)
-    }
-
-    // Always add custom provider
-    this.addCustomProvider()
-
-    this.initialized = true
-  }
-
-  /**
-   * Fetch presets from the docs repository
-   * @returns Promise that resolves to an array of provider presets
-   */
-  private async fetchPresets(): Promise<ProviderPreset[]> {
-    const presetsUrl = `${this.baseUrl}/presets/claude-code/providers/`
-
-    // Fetch all available provider files
-    const knownProviders = ["zai", "aliyun", "anthropic", "minimax"]
-    const fetchPromises = knownProviders.map((providerId) => this.fetchProviderPreset(`${presetsUrl}${providerId}.json`))
-
-    const results = await Promise.allSettled(fetchPromises)
-    const validPresets: ProviderPreset[] = []
-
-    results.forEach((result, index) => {
-      if (result.status === "fulfilled" && result.value) {
-        validPresets.push(result.value)
-      } else if (result.status === "rejected") {
-        console.warn(`[ProviderConfigLoader] Failed to fetch provider ${knownProviders[index]}:`, result.reason)
-      }
+    Object.values(BUILT_IN_PROVIDERS).forEach((preset) => {
+      this.providers.set(preset.providerId, { ...preset })
     })
-
-    return validPresets
-  }
-
-  /**
-   * Fetch a single provider preset JSON file
-   * @param url The URL to fetch
-   * @returns Promise that resolves to the provider preset or null on failure
-   */
-  private async fetchProviderPreset(url: string): Promise<ProviderPreset | null> {
-    try {
-      const response = await fetch(url)
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`)
-      }
-
-      const json = await response.json()
-      return this.transformToInternalFormat(json)
-    } catch (error) {
-      console.warn(`[ProviderConfigLoader] Failed to fetch ${url}:`, error)
-      return null
-    }
-  }
-
-  /**
-   * Transform external JSON format to internal configuration format
-   * @param json The raw JSON from the docs repository
-   * @returns The transformed provider preset
-   */
-  private transformToInternalFormat(json: unknown): ProviderPreset {
-    // Validate required fields
-    if (!json || typeof json !== "object") {
-      throw new Error("Invalid provider data: not an object")
-    }
-
-    const data = json as Record<string, unknown>
-
-    if (!data.providerId || typeof data.providerId !== "string") {
-      throw new Error("Invalid provider data: missing or invalid providerId")
-    }
-
-    if (!data.name || typeof data.name !== "string") {
-      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid name`)
-    }
-
-    if (!data.apiUrl || typeof data.apiUrl !== "object") {
-      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid apiUrl`)
-    }
-
-    const apiUrl = data.apiUrl as Record<string, unknown>
-    if (!apiUrl.codingPlanForAnthropic) {
-      throw new Error(`Invalid provider data ${data.providerId}: missing or invalid apiUrl.codingPlanForAnthropic`)
-    }
-
-    // Extract defaultModels with proper typing
-    const defaultModels = (data.defaultModels || {}) as Record<string, unknown>
-
-    // Construct provider preset with defaults for optional fields
-    return {
-      providerId: data.providerId as string,
-      name: data.name as string,
-      description: (data.description as string) || "",
-      category: (data.category as string) || "other",
-      apiUrl: {
-        codingPlanForAnthropic: apiUrl.codingPlanForAnthropic as string,
-      },
-      recommended: data.recommended === true,
-      region: data.region as string | undefined,
-      defaultModels: {
-        sonnet: (defaultModels.sonnet as string | null) ?? null,
-        opus: (defaultModels.opus as string | null) ?? null,
-        haiku: (defaultModels.haiku as string | null) ?? null,
-      },
-      supportedModels: Array.isArray(data.supportedModels) ? (data.supportedModels as string[]) : undefined,
-      features: Array.isArray(data.features) ? (data.features as string[]) : undefined,
-      authTokenEnv: data.authTokenEnv as string | undefined,
-      referralUrl: data.referralUrl as string | undefined,
-      documentationUrl: data.documentationUrl as string | undefined,
-      notes: data.notes as string | undefined,
-      networkAdvice: data.networkAdvice as string | undefined,
-    }
+    this.addCustomProvider()
+    this.initialized = true
   }
 
   /**
@@ -434,13 +256,6 @@ export class ProviderConfigLoader {
     return this.initialized
   }
 
-  /**
-   * Get the base URL being used for fetching presets
-   * @returns The base URL
-   */
-  getBaseUrl(): string {
-    return this.baseUrl
-  }
 }
 
 /**
@@ -450,23 +265,21 @@ let loaderInstance: ProviderConfigLoader | null = null
 
 /**
  * Get or create the singleton provider config loader instance
- * @param baseUrl Optional base URL override
  * @returns The singleton instance
  */
-export function getProviderConfigLoader(baseUrl?: string): ProviderConfigLoader {
+export function getProviderConfigLoader(): ProviderConfigLoader {
   if (!loaderInstance) {
-    loaderInstance = new ProviderConfigLoader(baseUrl)
+    loaderInstance = new ProviderConfigLoader()
   }
   return loaderInstance
 }
 
 /**
  * Initialize the provider config loader
- * @param baseUrl Optional base URL override
  * @returns Promise that resolves when initialization is complete
  */
-export async function initializeProviderConfig(baseUrl?: string): Promise<void> {
-  const loader = getProviderConfigLoader(baseUrl)
+export async function initializeProviderConfig(): Promise<void> {
+  const loader = getProviderConfigLoader()
   await loader.init()
 }
 

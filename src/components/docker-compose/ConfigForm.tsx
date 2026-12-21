@@ -317,16 +317,9 @@ export function ConfigForm({ sections, onSelectSection, generatedAt }: ConfigFor
                       value={config.anthropicApiProvider}
                       onValueChange={(value: string) => {
                         updateConfig("anthropicApiProvider", value)
-                        const provider = providers.find((item) => item.providerId === value)
-                        if (provider && provider.providerId !== "custom") {
-                          updateConfig("anthropicSonnetModel", provider.defaultModels.sonnet || undefined)
-                          updateConfig("anthropicOpusModel", provider.defaultModels.opus || undefined)
-                          updateConfig("anthropicHaikuModel", provider.defaultModels.haiku || undefined)
-                        } else {
-                          updateConfig("anthropicSonnetModel", undefined)
-                          updateConfig("anthropicOpusModel", undefined)
-                          updateConfig("anthropicHaikuModel", undefined)
-                        }
+                        updateConfig("anthropicSonnetModel", undefined)
+                        updateConfig("anthropicOpusModel", undefined)
+                        updateConfig("anthropicHaikuModel", undefined)
                       }}
                       disabled={providersLoading || providers.length === 0}
                     >
