@@ -26,13 +26,9 @@ auditIdenticalAllowlist:
     - generator.support.qqNumber # QQ 群号
     - generator.support.discordLink # URL
     - configForm.dockerOfficialRegistry # 产品名
-    - configForm.zhipuAI # 品牌名
-    - configForm.aliyunDashScope # 品牌名
     - configForm.optional # de 通用词
   providers.yml:
     - providers.minimax.name # 品牌名
-    - providers.zai.name # 品牌名
-    - providers.aliyun.name # 品牌名
     - providers.volcengine.name # 品牌名
   seo.yml:
     - default.title # 产品名

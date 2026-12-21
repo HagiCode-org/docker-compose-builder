@@ -116,10 +116,5 @@ workspace:
     eula:
       title: 容器 EULA
       description: 共享的 ACCEPT_EULA 同意开关，以及对应的 docs 协议入口。
-promoBanner:
-  title: 🚀 阿里云千问 Coding Plan 上线
-  description: 阿里云千问 Coding Plan 已上线，满足开发日常需求。推荐搭配 Hagicode，一站式覆盖日常开发流程。
-  cta: 立即订阅 →
-  ariaLabel: 访问阿里云千问 Coding Plan 页面
 themeToggle:
   toggle: 切换主题

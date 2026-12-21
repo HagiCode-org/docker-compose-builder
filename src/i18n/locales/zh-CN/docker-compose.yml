@@ -120,8 +120,6 @@ configForm:
   unifiedUseOfToken: 统一使用 ANTHROPIC_AUTH_TOKEN 环境变量
   apiProvider: API 提供商
   selectApiProvider: 选择 API 提供商
-  zhipuAI: 智谱 AI（ZAI）
-  aliyunDashScope: 阿里云百炼（DashScope）
   anthropicOfficialApi: Anthropic 官方 API
   customApiEndpoint: 自定义 API 端点
   apiEndpointUrl: API 端点 URL
@@ -130,17 +128,16 @@ configForm:
   enterApiToken: 输入您的 API 令牌
   enterAnthropicApiToken: 输入您的 Anthropic API 令牌（sk-ant-...）
   apiEndpointAutoSet: API 端点将自动设置为
-  aliyunModelsSupported: 支持的模型
   usingOfficialApi: 使用 Anthropic 官方 API，无需设置 ANTHROPIC_URL
   usingCustomEndpoint: 使用自定义 Anthropic 兼容 API 端点
   claudeCodeExtendedConfig: Claude Code 扩展配置
   claudeCodeExtendedConfigDescription: 配置 Claude Code 模型版本和实验性功能（可选）
-  anthropicSonnetModel: Sonnet / GLM 模型版本
-  anthropicSonnetModelHint: ZAI 默认：glm-4.7 | Anthropic 示例：claude-sonnet-4-20250514
-  anthropicOpusModel: Opus / GLM 模型版本
-  anthropicOpusModelHint: ZAI 默认：glm-5 | Anthropic 示例：claude-opus-4-20250514
-  anthropicHaikuModel: Haiku / GLM-Air 模型版本
-  anthropicHaikuModelHint: ZAI 默认：glm-4.5-air | Anthropic 示例：claude-haiku-4-20250514
+  anthropicSonnetModel: Sonnet 模型版本
+  anthropicSonnetModelHint: Anthropic 示例：claude-sonnet-4-20250514
+  anthropicOpusModel: Opus 模型版本
+  anthropicOpusModelHint: Anthropic 示例：claude-opus-4-20250514
+  anthropicHaikuModel: Haiku 模型版本
+  anthropicHaikuModelHint: Anthropic 示例：claude-haiku-4-20250514
   claudeCodeExperimentalAgentTeams: 启用 Agent Teams 功能
   claudeCodeExperimentalAgentTeamsHint: 启用实验性的 Agent Teams 协作功能
   volumeMounts: 卷挂载
@@ -242,17 +239,11 @@ generator:
     claude:
       title: Claude 运行时配置
       usesToken: 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      urlHint: ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      urlHint: 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
   providers:
     anthropic:
       heading: Anthropic 官方 API
       noUrlHint: 无需 ANTHROPIC_URL，默认使用 Anthropic 官方端点
-    zai:
-      heading: 智谱 AI (ZAI) - 使用 Anthropic 兼容 API
-      providerLabel: API 提供商：智谱 AI (ZAI)
-    aliyun:
-      heading: 阿里云 DashScope - 使用 Anthropic 兼容 API
-      providerLabel: API 提供商：阿里云 DashScope
     volcengine:
       heading: 火山引擎 Coding Plan - 使用 Anthropic 兼容 API
       providerLabel: API 提供商：火山引擎 Coding Plan

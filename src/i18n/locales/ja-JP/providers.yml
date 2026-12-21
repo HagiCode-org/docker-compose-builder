@@ -4,16 +4,6 @@ providers:
     description: 公式 Anthropic API
     notes: 公式 Claude モデルを使用し、モデルのバージョンはユーザーが選択可能なままです。
     networkAdvice: Anthropic に直接アクセスできる環境に最適です。
-  zai:
-    name: Zhipu AI (ZAI)
-    description: Zhipu AI によって提供される Claude 互換の API サービス
-    notes: Zhipu AI プラットフォームによって発行された API キーが必要です。
-    networkAdvice: 中国本土向けの Claude 互換エントリ ポイントを必要とするユーザーに最適です。
-  aliyun:
-    name: Aliyun DashScope
-    description: Aliyun DashScope によって提供される Claude 互換の API サービス
-    notes: プロバイダーのプラットフォームで発行された API キーが必要です。
-    networkAdvice: Aliyun へのローカル接続が強化されている中国本土の展開に最適です。
   minimax:
     name: MiniMax
     description: MiniMax によって提供される Claude 互換の API サービス

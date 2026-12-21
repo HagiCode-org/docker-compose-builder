@@ -4,16 +4,6 @@ providers:
     description: "&#10;官方Anthropic API&#10;"
     notes: "&#10;使用官方Claude 模型，使用者可自訂選擇模型版本。&#10;"
     networkAdvice: "&#10;適合可直接存取Anthropic 官方服務的環境。&#10;"
-  zai:
-    name: "&#10;智譜AI (ZAI)&#10;"
-    description: "&#10;智譜AI 提供的Claude API 相容服務"
-    notes: "&#10;需從智譜AI 平台取得API Key。&#10;"
-    networkAdvice: "&#10;適合希望使用國內Claude 相容接入的用戶。&#10;"
-  aliyun:
-    name: "&#10;阿里雲DashScope&#10;"
-    description: "&#10;阿里雲靈積平台提供的Claude API 相容服務&#10;"
-    notes: 需要從服務商平台取得 API Key。
-    networkAdvice: "&#10;適合中國大陸用戶，通常具備更穩定的本地網路連通性。"
   minimax:
     name: "&#10; MiniMax&#10;"
     description: "&#10; MiniMax 提供的Claude API 相容服務&#10;"

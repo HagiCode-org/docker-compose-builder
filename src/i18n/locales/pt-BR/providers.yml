@@ -4,16 +4,6 @@ providers:
     description: Oficial Anthropic API
     notes: Usa modelos Claude oficiais e a versão do modelo permanece selecionável pelo usuário.
     networkAdvice: Melhor para ambientes que podem atingir Anthropic diretamente.
-  zai:
-    name: Zhipu AI (ZAI)
-    description: Serviço API compatível com Claude fornecido por Zhipu AI
-    notes: Requer uma chave API emitida pela plataforma Zhipu AI.
-    networkAdvice: Ideal para usuários que desejam um ponto de entrada compatível com Claude compatível com a China continental.
-  aliyun:
-    name: Aliyun DashScope
-    description: Serviço API compatível com Claude fornecido por Aliyun DashScope
-    notes: Requer uma chave de API emitida pela plataforma do provedor.
-    networkAdvice: Melhor para implantações na China continental com conectividade local mais forte para Aliyun.
   minimax:
     name: MiniMax
     description: Serviço API compatível com Claude fornecido por MiniMax

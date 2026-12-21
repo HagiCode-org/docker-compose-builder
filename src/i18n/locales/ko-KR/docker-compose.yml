@@ -120,8 +120,6 @@ configForm:
   unifiedUseOfToken: ANTHROPIC_AUTH_TOKEN 환경 변수의 통합 사용
   apiProvider: API 제공자
   selectApiProvider: API 제공업체 선택
-  zhipuAI: Zhipu AI (ZAI)
-  aliyunDashScope: Aliyun DashScope
   anthropicOfficialApi: Anthropic 공식 API
   customApiEndpoint: 사용자 정의 API 끝점
   apiEndpointUrl: API 끝점 URL
@@ -130,17 +128,16 @@ configForm:
   enterApiToken: API 토큰을 입력하세요
   enterAnthropicApiToken: Anthropic API 토큰을 입력하세요(sk-ant-...)
   apiEndpointAutoSet: API 끝점은 자동으로 다음으로 설정됩니다.
-  aliyunModelsSupported: 지원되는 모델
   usingOfficialApi: Anthropic 공식 API을 사용하면 ANTHROPIC_URL을 설정할 필요가 없습니다.
   usingCustomEndpoint: 사용자 정의 Anthropic-compatible API 엔드포인트 사용
   claudeCodeExtendedConfig: Claude Code 확장 구성
   claudeCodeExtendedConfigDescription: Claude Code 모델 버전 및 실험적 기능 구성(선택 사항)
-  anthropicSonnetModel: 소네트 / GLM 모델 버전
-  anthropicSonnetModelHint: 'ZAI 기본값: glm-4.7 | Anthropic 예: claude-sonnet-4-20250514'
-  anthropicOpusModel: Opus / GLM 모델 버전
-  anthropicOpusModelHint: 'ZAI 기본값: glm-5 | Anthropic 예: claude-opus-4-20250514'
-  anthropicHaikuModel: 하이쿠 / GLM-에어 모델 버전
-  anthropicHaikuModelHint: 'ZAI 기본값: glm-4.5-air | Anthropic 예: claude-haiku-4-20250514'
+  anthropicSonnetModel: Sonnet 모델 버전
+  anthropicSonnetModelHint: 'Anthropic 예: claude-sonnet-4-20250514'
+  anthropicOpusModel: Opus 모델 버전
+  anthropicOpusModelHint: 'Anthropic 예: claude-opus-4-20250514'
+  anthropicHaikuModel: Haiku 모델 버전
+  anthropicHaikuModelHint: 'Anthropic 예: claude-haiku-4-20250514'
   claudeCodeExperimentalAgentTeams: 상담원 팀 기능 활성화
   claudeCodeExperimentalAgentTeamsHint: 실험적인 Agent Teams 협업 기능 활성화
   volumeMounts: 볼륨 마운트
@@ -242,17 +239,11 @@ generator:
     claude:
       title: Claude 런타임 구성
       usesToken: 모든 제공업체는 ANTHROPIC_AUTH_TOKEN을(를) 사용합니다.
-      urlHint: ANTHROPIC_URL은(는) ZAI, Aliyun 및 사용자 지정 공급자에 대해 설정됩니다.
+      urlHint: ANTHROPIC_URL은(는) Anthropic 공식을 제외한 모든 공급자에 대해 설정됩니다
   providers:
     anthropic:
       heading: Anthropic 공식 API
       noUrlHint: ANTHROPIC_URL은 필요하지 않습니다. 기본 Anthropic 엔드포인트가 사용됩니다.
-    zai:
-      heading: Zhipu AI (ZAI) - Anthropic-compatible API을 사용합니다.
-      providerLabel: 'API 제공자: Zhipu AI (ZAI)'
-    aliyun:
-      heading: Aliyun DashScope - Anthropic-compatible API을 사용합니다.
-      providerLabel: 'API 제공자: Aliyun DashScope'
     volcengine:
       heading: Volcengine Coding Plan - Anthropic-compatible API을 사용합니다.
       providerLabel: 'API 제공자: Volcengine Coding Plan'

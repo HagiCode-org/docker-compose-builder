@@ -120,8 +120,6 @@ configForm:
   unifiedUseOfToken: ANTHROPIC_AUTH_TOKEN 環境変数の統一された使用
   apiProvider: API プロバイダー
   selectApiProvider: APIプロバイダーを選択してください
-  zhipuAI: Zhipu AI (ZAI)
-  aliyunDashScope: Aliyun DashScope
   anthropicOfficialApi: Anthropic 公式 API
   customApiEndpoint: カスタム API エンドポイント
   apiEndpointUrl: API エンドポイント URL
@@ -130,17 +128,16 @@ configForm:
   enterApiToken: API トークンを入力してください
   enterAnthropicApiToken: Anthropic API トークン (sk-ant-...) を入力してください
   apiEndpointAutoSet: API エンドポイントは自動的に次のように設定されます
-  aliyunModelsSupported: 対応機種
   usingOfficialApi: Anthropic 公式 API を使用すると、ANTHROPIC_URL を設定する必要はありません
   usingCustomEndpoint: カスタム Anthropic-compatible API エンドポイントの使用
   claudeCodeExtendedConfig: Claude Code 拡張構成
   claudeCodeExtendedConfigDescription: Claude Code モデルのバージョンと実験的機能を構成する (オプション)
-  anthropicSonnetModel: ソネット / GLM モデル バージョン
-  anthropicSonnetModelHint: 'ZAI デフォルト: glm-4.7 | Anthropic 例: claude-sonnet-4-20250514'
-  anthropicOpusModel: Opus / GLM モデル バージョン
-  anthropicOpusModelHint: 'ZAI デフォルト: glm-5 | Anthropic 例: claude-opus-4-20250514'
-  anthropicHaikuModel: Haiku / GLM-航空モデルバージョン
-  anthropicHaikuModelHint: 'ZAI デフォルト: glm-4.5-air | Anthropic 例: claude-haiku-4-20250514'
+  anthropicSonnetModel: Sonnet モデル バージョン
+  anthropicSonnetModelHint: 'Anthropic 例: claude-sonnet-4-20250514'
+  anthropicOpusModel: Opus モデル バージョン
+  anthropicOpusModelHint: 'Anthropic 例: claude-opus-4-20250514'
+  anthropicHaikuModel: Haiku モデル バージョン
+  anthropicHaikuModelHint: 'Anthropic 例: claude-haiku-4-20250514'
   claudeCodeExperimentalAgentTeams: エージェントチーム機能を有効にする
   claudeCodeExperimentalAgentTeamsHint: 試験的なエージェント チームのコラボレーション機能を有効にする
   volumeMounts: ボリュームマウント
@@ -242,17 +239,11 @@ generator:
     claude:
       title: Claude ランタイム構成
       usesToken: すべてのプロバイダーは ANTHROPIC_AUTH_TOKEN を使用します
-      urlHint: ANTHROPIC_URL は ZAI、Aliyun、およびカスタム プロバイダーに設定されます
+      urlHint: ANTHROPIC_URL は Anthropic 公式以外のすべてのプロバイダーに設定されます
   providers:
     anthropic:
       heading: Anthropic 公式 API
       noUrlHint: ANTHROPIC_URL は必要ありません。デフォルトの Anthropic エンドポイントが使用されます
-    zai:
-      heading: Zhipu AI (ZAI) - Anthropic-compatible API を使用します
-      providerLabel: 'API プロバイダー: Zhipu AI (ZAI)'
-    aliyun:
-      heading: Aliyun DashScope - Anthropic-compatible API を使用します
-      providerLabel: 'API プロバイダー: Aliyun DashScope'
     volcengine:
       heading: Volcengine Coding Plan - Anthropic-compatible API を使用します
       providerLabel: 'API プロバイダー: Volcengine Coding Plan'

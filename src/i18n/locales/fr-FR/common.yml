@@ -116,10 +116,5 @@ workspace:
     eula:
       title: Conteneur EULA
       description: Opt-in ACCEPT_EULA partagé ainsi que le lien d'accord de documents.
-promoBanner:
-  title: 🚀 Aliyun Qwen Coding Plan est en direct
-  description: Aliyun Qwen Coding Plan est désormais disponible pour le développement quotidien. Associez-le à Hagicode pour un flux de travail de bout en bout plus fluide.
-  cta: Abonnez-vous maintenant →
-  ariaLabel: Visitez la page Aliyun Qwen Coding Plan
 themeToggle:
   toggle: Changer de thème

@@ -120,8 +120,6 @@ configForm:
   unifiedUseOfToken: Uso unificado da variável de ambiente ANTHROPIC_AUTH_TOKEN
   apiProvider: API Provedor
   selectApiProvider: Selecione o provedor API
-  zhipuAI: Zhipu AI (ZAI)
-  aliyunDashScope: Aliyun DashScope
   anthropicOfficialApi: Anthropic Oficial API
   customApiEndpoint: Ponto final API personalizado
   apiEndpointUrl: API Ponto final URL
@@ -130,17 +128,16 @@ configForm:
   enterApiToken: Insira seu token API
   enterAnthropicApiToken: Insira seu token Anthropic API (sk-ant-...)
   apiEndpointAutoSet: API Endpoint será automaticamente definido como
-  aliyunModelsSupported: Modelos suportados
   usingOfficialApi: Usando Anthropic oficial API, não há necessidade de definir ANTHROPIC_URL
   usingCustomEndpoint: Usando endpoint Anthropic-compatible API personalizado
   claudeCodeExtendedConfig: Claude Code Configuração Estendida
   claudeCodeExtendedConfigDescription: Configurar versões do modelo Claude Code e recursos experimentais (opcional)
-  anthropicSonnetModel: Soneto / GLM Versão do modelo
-  anthropicSonnetModelHint: 'ZAI padrão: glm-4.7 | Anthropic exemplo: claude-sonnet-4-20250514'
-  anthropicOpusModel: Versão do modelo Opus / GLM
-  anthropicOpusModelHint: 'ZAI padrão: glm-5 | Anthropic exemplo: claude-opus-4-20250514'
-  anthropicHaikuModel: Haiku / GLM-Versão do modelo aéreo
-  anthropicHaikuModelHint: 'ZAI padrão: glm-4.5-air | Anthropic exemplo: claude-haiku-4-20250514'
+  anthropicSonnetModel: Versão do modelo Sonnet
+  anthropicSonnetModelHint: 'Anthropic exemplo: claude-sonnet-4-20250514'
+  anthropicOpusModel: Versão do modelo Opus
+  anthropicOpusModelHint: 'Anthropic exemplo: claude-opus-4-20250514'
+  anthropicHaikuModel: Versão do modelo Haiku
+  anthropicHaikuModelHint: 'Anthropic exemplo: claude-haiku-4-20250514'
   claudeCodeExperimentalAgentTeams: Habilitar recurso de equipes de agentes
   claudeCodeExperimentalAgentTeamsHint: Habilite o recurso experimental de colaboração de equipes de agentes
   volumeMounts: Montagens de volume
@@ -242,17 +239,11 @@ generator:
     claude:
       title: Claude Configuração de tempo de execução
       usesToken: Todos os provedores usam ANTHROPIC_AUTH_TOKEN
-      urlHint: ANTHROPIC_URL está definido para ZAI, Aliyun e provedores personalizados
+      urlHint: ANTHROPIC_URL é definido para todos os provedores, exceto Anthropic Oficial
   providers:
     anthropic:
       heading: Anthropic Oficial API
       noUrlHint: Não é necessário ANTHROPIC_URL; o endpoint Anthropic padrão é usado
-    zai:
-      heading: Zhipu AI (ZAI) - usa um Anthropic-compatible API
-      providerLabel: 'API Provedor: Zhipu AI (ZAI)'
-    aliyun:
-      heading: Aliyun DashScope - usa um Anthropic-compatible API
-      providerLabel: 'API Provedor: Aliyun DashScope'
     volcengine:
       heading: Volcengine Coding Plan - usa um Anthropic-compatible API
       providerLabel: 'API Provedor: Volcengine Coding Plan'

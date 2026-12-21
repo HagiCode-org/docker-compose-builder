@@ -120,8 +120,6 @@ configForm:
   unifiedUseOfToken: Unified use of ANTHROPIC_AUTH_TOKEN environment variable
   apiProvider: API Provider
   selectApiProvider: Select API provider
-  zhipuAI: Zhipu AI (ZAI)
-  aliyunDashScope: Aliyun DashScope
   anthropicOfficialApi: Anthropic Official API
   customApiEndpoint: Custom API Endpoint
   apiEndpointUrl: API Endpoint URL
@@ -130,17 +128,16 @@ configForm:
   enterApiToken: Enter your API Token
   enterAnthropicApiToken: Enter your Anthropic API Token (sk-ant-...)
   apiEndpointAutoSet: API Endpoint will be automatically set to
-  aliyunModelsSupported: Supported models
   usingOfficialApi: Using Anthropic official API, no need to set ANTHROPIC_URL
   usingCustomEndpoint: Using custom Anthropic-compatible API endpoint
   claudeCodeExtendedConfig: Claude Code Extended Configuration
   claudeCodeExtendedConfigDescription: Configure Claude Code model versions and experimental features (optional)
-  anthropicSonnetModel: Sonnet / GLM Model Version
-  anthropicSonnetModelHint: "ZAI default: glm-4.7 | Anthropic example: claude-sonnet-4-20250514"
-  anthropicOpusModel: Opus / GLM Model Version
-  anthropicOpusModelHint: "ZAI default: glm-5 | Anthropic example: claude-opus-4-20250514"
-  anthropicHaikuModel: Haiku / GLM-Air Model Version
-  anthropicHaikuModelHint: "ZAI default: glm-4.5-air | Anthropic example: claude-haiku-4-20250514"
+  anthropicSonnetModel: Sonnet Model Version
+  anthropicSonnetModelHint: "Anthropic example: claude-sonnet-4-20250514"
+  anthropicOpusModel: Opus Model Version
+  anthropicOpusModelHint: "Anthropic example: claude-opus-4-20250514"
+  anthropicHaikuModel: Haiku Model Version
+  anthropicHaikuModelHint: "Anthropic example: claude-haiku-4-20250514"
   claudeCodeExperimentalAgentTeams: Enable Agent Teams Feature
   claudeCodeExperimentalAgentTeamsHint: Enable experimental Agent Teams collaboration feature
   volumeMounts: Volume Mounts
@@ -242,17 +239,11 @@ generator:
     claude:
       title: Claude Runtime Configuration
       usesToken: All providers use ANTHROPIC_AUTH_TOKEN
-      urlHint: ANTHROPIC_URL is set for ZAI, Aliyun, and custom providers
+      urlHint: ANTHROPIC_URL is set for every provider except Anthropic Official
   providers:
     anthropic:
       heading: Anthropic Official API
       noUrlHint: No ANTHROPIC_URL needed; the default Anthropic endpoint is used
-    zai:
-      heading: Zhipu AI (ZAI) - uses an Anthropic-compatible API
-      providerLabel: "API Provider: Zhipu AI (ZAI)"
-    aliyun:
-      heading: Aliyun DashScope - uses an Anthropic-compatible API
-      providerLabel: "API Provider: Aliyun DashScope"
     volcengine:
       heading: Volcengine Coding Plan - uses an Anthropic-compatible API
       providerLabel: "API Provider: Volcengine Coding Plan"

@@ -4,16 +4,6 @@ providers:
     description: 官方 Anthropic API
     notes: 使用官方 Claude 模型，用户可自定义选择模型版本。
     networkAdvice: 适合可直接访问 Anthropic 官方服务的环境。
-  zai:
-    name: 智谱 AI (ZAI)
-    description: 智谱 AI 提供的 Claude API 兼容服务
-    notes: 需要从智谱 AI 平台获取 API Key。
-    networkAdvice: 适合希望使用国内 Claude 兼容接入的用户。
-  aliyun:
-    name: 阿里云 DashScope
-    description: 阿里云灵积平台提供的 Claude API 兼容服务
-    notes: 需要从服务商平台获取 API Key。
-    networkAdvice: 适合中国大陆用户，通常具备更稳定的本地网络连通性。
   minimax:
     name: MiniMax
     description: MiniMax 提供的 Claude API 兼容服务

@@ -116,10 +116,5 @@ workspace:
     eula:
       title: "&#10;容器EULA"
       description: "&#10;共享的ACCEPT_EULA 同意開關，以及對應的docs 協定入口。&#10;"
-promoBanner:
-  title: "&#10; 🚀 阿里雲千問Coding Plan 上線&#10;"
-  description: "&#10;阿里雲千問Coding Plan 已上線，滿足開發日常需求。推薦搭配Hagicode，一站式涵蓋日常開發流程。&#10;"
-  cta: "&#10;立即訂閱→&#10;"
-  ariaLabel: "&#10;造訪阿里雲千問Coding Plan 頁面&#10;"
 themeToggle:
   toggle: "&#10;切換主題"

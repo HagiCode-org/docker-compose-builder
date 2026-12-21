@@ -120,8 +120,6 @@ configForm:
   unifiedUseOfToken: "&#10;統一使用ANTHROPIC_AUTH_TOKEN 環境變數&#10;"
   apiProvider: "&#10; API 供應商&#10;"
   selectApiProvider: "&#10;選擇API 供應商&#10;"
-  zhipuAI: "&#10;智譜AI（ZAI）&#10;"
-  aliyunDashScope: "&#10;阿里雲百煉（DashScope）&#10;"
   anthropicOfficialApi: "&#10; Anthropic 官方API&#10;"
   customApiEndpoint: "&#10;自訂API 端點"
   apiEndpointUrl: "&#10; API 端點URL&#10;"
@@ -130,17 +128,16 @@ configForm:
   enterApiToken: "&#10;輸入您的API 令牌&#10;"
   enterAnthropicApiToken: "&#10;輸入您的Anthropic API 令牌（sk-ant-...）&#10;"
   apiEndpointAutoSet: "&#10; API 端點將自動設定為&#10;"
-  aliyunModelsSupported: "&#10;支持的模型"
   usingOfficialApi: "&#10;使用Anthropic 官方API，無須設定ANTHROPIC_URL&#10;"
   usingCustomEndpoint: "&#10;使用自訂Anthropic 相容API 端點&#10;"
   claudeCodeExtendedConfig: "&#10; Claude Code 擴充配置&#10;"
   claudeCodeExtendedConfigDescription: "&#10;配置Claude Code 模型版本和實驗性功能（可選）&#10;"
-  anthropicSonnetModel: "&#10; Sonnet / GLM 模型版本"
-  anthropicSonnetModelHint: "&#10; ZAI 預設：glm-4.7 | Anthropic 範例：claude-sonnet-4-20250514&#10;"
-  anthropicOpusModel: "&#10; Opus / GLM 模型版本&#10;"
-  anthropicOpusModelHint: "&#10; ZAI 預設：glm-5 | Anthropic 範例：claude-opus-4-20250514&#10;"
-  anthropicHaikuModel: "&#10; Haiku / GLM-Air 模式版本"
-  anthropicHaikuModelHint: "&#10; ZAI 預設：glm-4.5-air | Anthropic 範例：claude-haiku-4-20250514&#10;"
+  anthropicSonnetModel: Sonnet 模型版本
+  anthropicSonnetModelHint: "&#10; Anthropic 範例：claude-sonnet-4-20250514&#10;"
+  anthropicOpusModel: Opus 模型版本
+  anthropicOpusModelHint: "&#10; Anthropic 範例：claude-opus-4-20250514&#10;"
+  anthropicHaikuModel: Haiku 模型版本
+  anthropicHaikuModelHint: "&#10; Anthropic 範例：claude-haiku-4-20250514&#10;"
   claudeCodeExperimentalAgentTeams: "&#10;啟用Agent Teams 功能&#10;"
   claudeCodeExperimentalAgentTeamsHint: "&#10;啟用實驗性的Agent Teams 協作功能&#10;"
   volumeMounts: "&#10;卷掛載&#10;"
@@ -242,17 +239,11 @@ generator:
     claude:
       title: "&#10; Claude 運行時配置&#10;"
       usesToken: "&#10;所有提供者統一使用ANTHROPIC_AUTH_TOKEN&#10;"
-      urlHint: "&#10; ZAI、阿里雲和自訂供應商會額外設定ANTHROPIC_URL&#10;"
+      urlHint: 除 Anthropic 官方外，其他供應商都會額外設定 ANTHROPIC_URL
   providers:
     anthropic:
       heading: "&#10; Anthropic 官方API&#10;"
       noUrlHint: "&#10;無ANTHROPIC_URL，預設使用Anthropic 官方端點"
-    zai:
-      heading: "&#10;智譜AI (ZAI) - 使用Anthropic 相容API&#10;"
-      providerLabel: "&#10; API 提供者：智譜AI (ZAI)&#10;"
-    aliyun:
-      heading: "&#10;阿里雲DashScope - 使用Anthropic 相容API&#10;"
-      providerLabel: "&#10; API 供應商：阿里雲DashScope&#10;"
     volcengine:
       heading: "&#10;火山引擎Coding Plan - 使用Anthropic 相容API&#10;"
       providerLabel: "&#10; API 供應商：火山引擎Coding Plan&#10;"

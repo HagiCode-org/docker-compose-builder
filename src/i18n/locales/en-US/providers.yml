@@ -4,16 +4,6 @@ providers:
     description: Official Anthropic API
     notes: Uses official Claude models, and the model version stays user-selectable.
     networkAdvice: Best for environments that can reach Anthropic directly.
-  zai:
-    name: Zhipu AI (ZAI)
-    description: Claude-compatible API service provided by Zhipu AI
-    notes: Requires an API key issued by the Zhipu AI platform.
-    networkAdvice: Best for users who want a Mainland China friendly Claude-compatible entry point.
-  aliyun:
-    name: Aliyun DashScope
-    description: Claude-compatible API service provided by Aliyun DashScope
-    notes: Requires an API key issued by the provider platform.
-    networkAdvice: Best for Mainland China deployments with stronger local connectivity to Aliyun.
   minimax:
     name: MiniMax
     description: Claude-compatible API service provided by MiniMax
