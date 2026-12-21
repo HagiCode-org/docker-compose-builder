@@ -109,7 +109,7 @@ HagiCode 也支持其他 CLI 工具，但它们的容器集成说明文档目前
 | OpenCode Auth | `opencode-auth-data` | `/home/hagicode/.local/share/opencode` | `host-file` 模式下若填写 `auth.json` 路径，则改为文件挂载到 `/home/hagicode/.local/share/opencode/auth.json` |
 | OpenCode Models | `opencode-models-data` | `/home/hagicode/.cache/opencode` | `host-file` 模式下若填写 `models.json` 路径，则改为文件挂载到 `/home/hagicode/.cache/opencode/models.json` |
 
-应用程序从 docs 仓库 `https://docs.hagicode.com/presets/claude-code/providers/` 动态加载 provider 配置。可用的 provider 包括：
+应用程序内置 provider 列表（只含端点与展示信息），不再从远程站点加载预设，也不预填具体模型。可用的 provider 包括：
 
 - **Anthropic Official**：官方 Anthropic API
 - **Zhipu AI (ZAI)**：具有 Anthropic 兼容 API 的中国 AI provider

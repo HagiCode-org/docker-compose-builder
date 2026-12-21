@@ -109,7 +109,7 @@ All managed CLI volumes are emitted only when the related retained executor is e
 | OpenCode Auth | `opencode-auth-data` | `/home/hagicode/.local/share/opencode` | In `host-file` mode, providing `auth.json` switches this to a file mount at `/home/hagicode/.local/share/opencode/auth.json` |
 | OpenCode Models | `opencode-models-data` | `/home/hagicode/.cache/opencode` | In `host-file` mode, providing `models.json` switches this to a file mount at `/home/hagicode/.cache/opencode/models.json` |
 
-The application dynamically loads provider configurations from the docs repository at `https://docs.hagicode.com/presets/claude-code/providers/`. Available providers include:
+The application ships a built-in provider list (endpoint and display info only). It does not fetch presets from a remote site and does not pre-fill specific models. Available providers include:
 
 - **Anthropic Official**: Official Anthropic API
 - **Zhipu AI (ZAI)**: Chinese AI provider with Anthropic-compatible API
