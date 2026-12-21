@@ -112,8 +112,6 @@ All managed CLI volumes are emitted only when the related retained executor is e
 The application ships a built-in provider list (endpoint and display info only). It does not fetch presets from a remote site and does not pre-fill specific models. Available providers include:
 
 - **Anthropic Official**: Official Anthropic API
-- **Zhipu AI (ZAI)**: Chinese AI provider with Anthropic-compatible API
-- **Aliyun DashScope**: Aliyun's AI service with Anthropic-compatible API
 - **MiniMax**: MiniMax AI service with Anthropic-compatible API
 - **Custom**: Custom API endpoint with Anthropic-compatible interface
 

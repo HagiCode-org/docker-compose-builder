@@ -112,8 +112,6 @@ HagiCode 也支持其他 CLI 工具，但它们的容器集成说明文档目前
 应用程序内置 provider 列表（只含端点与展示信息），不再从远程站点加载预设，也不预填具体模型。可用的 provider 包括：
 
 - **Anthropic Official**：官方 Anthropic API
-- **Zhipu AI (ZAI)**：具有 Anthropic 兼容 API 的中国 AI provider
-- **阿里云 DashScope**：阿里云的 AI 服务，具有 Anthropic 兼容 API
 - **MiniMax**：具有 Anthropic 兼容 API 的 MiniMax AI 服务
 - **Custom**：具有 Anthropic 兼容接口的自定义 API 端点
 
