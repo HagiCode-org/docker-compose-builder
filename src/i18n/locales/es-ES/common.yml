@@ -25,6 +25,12 @@ header:
     menu: Navegación principal
 languageSwitcher:
   selectLanguage: Seleccionar idioma
+serviceNotice:
+  title: "Este sitio está temporalmente fuera de servicio"
+  description: "Docker Compose Builder está temporalmente suspendido. Ahora nos centramos en la versión de escritorio: descarga la versión para Windows o usa los enlaces de descarga para obtener más versiones. Si realmente necesitas un despliegue con contenedores, envía una solicitud en las Issues de nuestro repositorio Site."
+  downloadWindows: "Descargar la versión para Windows"
+  moreVersions: "Más versiones"
+  submitIssue: "Enviar una Issue"
 backToTop:
   backToTop: Volver al principio
   ariaLabel: Desplácese hacia atrás al principio de la página

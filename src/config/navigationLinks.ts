@@ -43,3 +43,10 @@ export interface NavigationLink {
   groupNumber?: string
   action?: "copy" | null
 }
+
+/** Destinations used by the "service paused" notice. */
+export const SERVICE_NOTICE_LINKS = {
+  download: "https://hagicode.com",
+  moreVersions: "https://index.hagicode.com/desktop/history/",
+  issues: "https://github.com/HagiCode-org/site/issues",
+} as const

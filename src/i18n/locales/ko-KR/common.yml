@@ -25,6 +25,12 @@ header:
     menu: 메인 네비게이션
 languageSwitcher:
   selectLanguage: 언어 선택
+serviceNotice:
+  title: "이 사이트는 서비스를 일시 중단했습니다"
+  description: "Docker Compose Builder는 현재 서비스를 일시 중단했습니다. 지금은 데스크톱 버전에 집중하고 있으니 Windows 버전을 내려받거나, 다운로드 링크에서 다른 버전을 받아 주세요. 컨테이너 배포가 꼭 필요하다면 Site 저장소의 Issue에 요청을 등록해 주세요."
+  downloadWindows: "Windows 버전 다운로드"
+  moreVersions: "다른 버전"
+  submitIssue: "Issue 등록"
 backToTop:
   backToTop: 맨 위로 돌아가기
   ariaLabel: 페이지 상단으로 다시 스크롤

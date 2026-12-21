@@ -18,6 +18,7 @@ import {
   type WorkspaceSectionId,
 } from "@/components/docker-compose/layout/workspaceSections"
 import { NavigationLinks } from "@/components/Header/NavigationLinks"
+import { ServiceNotice } from "@/components/ServiceNotice"
 import { selectConfig } from "@/lib/docker-compose/slice"
 import { validateConfig } from "@/lib/docker-compose/validation"
 import { Button } from "@/components/ui/button"
@@ -170,6 +171,7 @@ export function DockerComposeGenerator({ initialRenderTime }: { initialRenderTim
       </header>
 
       <main className="w-full px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+        <ServiceNotice />
         <WorkspaceShell
           intro={
             <WorkspaceIntro

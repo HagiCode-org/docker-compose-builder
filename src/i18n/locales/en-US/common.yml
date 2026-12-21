@@ -25,6 +25,12 @@ header:
     menu: Main navigation
 languageSwitcher:
   selectLanguage: Select Language
+serviceNotice:
+  title: "This site has been paused"
+  description: "The Docker Compose Builder is temporarily out of service. We now focus on the desktop edition: download the Windows version, or use the download links for more versions. If you really need a container deployment, please submit a request under Issues in our Site repository."
+  downloadWindows: "Download Windows version"
+  moreVersions: "More versions"
+  submitIssue: "Submit an Issue"
 backToTop:
   backToTop: Back to Top
   ariaLabel: Scroll back to top of page

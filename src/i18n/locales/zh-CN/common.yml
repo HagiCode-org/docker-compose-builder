@@ -25,6 +25,12 @@ header:
     menu: 主导航
 languageSwitcher:
   selectLanguage: 选择语言 / Select Language
+serviceNotice:
+  title: "本站点已暂停服务"
+  description: "Docker Compose Builder 暂时停止服务。我们目前主要推行桌面版本，欢迎下载 Windows 版本，或通过下载链接获取更多版本。如果确实需要容器部署，请到我们的 Site 仓库的 Issue 中提交。"
+  downloadWindows: "下载 Windows 版本"
+  moreVersions: "更多版本"
+  submitIssue: "提交 Issue"
 backToTop:
   backToTop: 返回顶部
   ariaLabel: 滚动回页面顶部

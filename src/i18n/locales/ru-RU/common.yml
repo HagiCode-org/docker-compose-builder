@@ -25,6 +25,12 @@ header:
     menu: Основная навигация
 languageSwitcher:
   selectLanguage: Выберите язык
+serviceNotice:
+  title: "Работа этого сайта временно приостановлена"
+  description: "Docker Compose Builder временно не работает. Сейчас мы сосредоточены на настольной версии: скачайте версию для Windows или воспользуйтесь ссылками для загрузки других версий. Если вам действительно нужно развёртывание в контейнерах, оставьте запрос в Issues нашего репозитория Site."
+  downloadWindows: "Скачать версию для Windows"
+  moreVersions: "Другие версии"
+  submitIssue: "Создать Issue"
 backToTop:
   backToTop: Вернуться к началу
   ariaLabel: Прокрутите страницу обратно к началу

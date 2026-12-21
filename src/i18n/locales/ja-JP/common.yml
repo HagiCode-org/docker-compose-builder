@@ -25,6 +25,12 @@ header:
     menu: メインナビゲーション
 languageSwitcher:
   selectLanguage: 言語の選択
+serviceNotice:
+  title: "このサイトは一時的にサービスを停止しています"
+  description: "Docker Compose Builder は一時的にサービスを停止しています。現在はデスクトップ版に注力しています。Windows 版をダウンロードするか、ダウンロードリンクからその他のバージョンをご利用ください。コンテナでの運用が本当に必要な場合は、Site リポジトリの Issue からご依頼ください。"
+  downloadWindows: "Windows 版をダウンロード"
+  moreVersions: "その他のバージョン"
+  submitIssue: "Issue を提出"
 backToTop:
   backToTop: トップに戻る
   ariaLabel: ページの先頭に戻る

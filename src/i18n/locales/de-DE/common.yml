@@ -25,6 +25,12 @@ header:
     menu: Hauptnavigation
 languageSwitcher:
   selectLanguage: Wählen Sie Sprache aus
+serviceNotice:
+  title: "Diese Website ist vorübergehend außer Betrieb"
+  description: "Der Docker Compose Builder ist vorübergehend nicht verfügbar. Wir konzentrieren uns derzeit auf die Desktop-Version: Laden Sie die Windows-Version herunter oder nutzen Sie die Download-Links für weitere Versionen. Wenn Sie wirklich eine Container-Bereitstellung benötigen, erstellen Sie bitte ein Issue in unserem Site-Repository."
+  downloadWindows: "Windows-Version herunterladen"
+  moreVersions: "Weitere Versionen"
+  submitIssue: "Issue erstellen"
 backToTop:
   backToTop: Zurück nach oben
   ariaLabel: Scrollen Sie zurück zum Seitenanfang
