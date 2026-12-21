@@ -42,46 +42,10 @@ export interface ProviderPreset {
 }
 
 /**
- * Legacy hardcoded constants - used as final fallback
- */
-const LEGACY_ZAI_API_URL = "https://open.bigmodel.cn/api/anthropic"
-const LEGACY_ALIYUN_API_URL = "https://coding.dashscope.aliyuncs.com/apps/anthropic"
-
-/**
  * Built-in provider presets.
  * The list is bundled with the app, so it works offline and needs no remote site.
  */
 const BUILT_IN_PROVIDERS: Record<string, ProviderPreset> = {
-  zai: {
-    providerId: "zai",
-    name: "智谱 AI",
-    description: "智谱 AI 提供的 Claude API 兼容服务",
-    category: "china-providers",
-    apiUrl: {
-      codingPlanForAnthropic: "https://open.bigmodel.cn/api/anthropic",
-    },
-    recommended: true,
-    region: "cn",
-    authTokenEnv: "ANTHROPIC_AUTH_TOKEN",
-    referralUrl: "https://www.bigmodel.cn/claude-code?ic=14BY54APZA",
-    documentationUrl: "https://open.bigmodel.cn/dev/api",
-    notes: "需要从智谱 AI 平台获取 API Key",
-  },
-  aliyun: {
-    providerId: "aliyun",
-    name: "阿里云 DashScope",
-    description: "阿里云灵积平台提供的 Claude API 兼容服务",
-    category: "china-providers",
-    apiUrl: {
-      codingPlanForAnthropic: "https://coding.dashscope.aliyuncs.com/apps/anthropic",
-    },
-    recommended: true,
-    region: "cn",
-    authTokenEnv: "ANTHROPIC_AUTH_TOKEN",
-    referralUrl: "https://www.aliyun.com/benefit/ai/aistar?userCode=vmx5szbq&clubBiz=subTask..12384055..10263..",
-    documentationUrl: "https://dashscope.aliyun.com",
-    notes: "需要从阿里云 DashScope 获取 API Key",
-  },
   anthropic: {
     providerId: "anthropic",
     name: "Anthropic Official",
@@ -125,6 +89,15 @@ const CUSTOM_PROVIDER: ProviderPreset = {
   apiUrl: { codingPlanForAnthropic: "" },
   recommended: false,
   notes: "用户需要手动提供 API 端点 URL",
+}
+
+/**
+ * Look up a bundled provider preset without initializing the loader.
+ * Used by the generator when no provider configuration is passed in.
+ */
+export function getBuiltInProviderPreset(providerId: string): ProviderPreset | undefined {
+  const preset = BUILT_IN_PROVIDERS[providerId]
+  return preset ? { ...preset } : undefined
 }
 
 function getLocalizedProviderField(
@@ -181,7 +154,7 @@ export class ProviderConfigLoader {
 
   /**
    * Get all providers, sorted by recommendation status and order
-   * Recommended providers first in the order: ZAI → MiniMax → Aliyun → others
+   * Recommended providers first in the order: MiniMax → others
    * @returns Array of all provider presets
    */
   getAllProviders(): ProviderPreset[] {
@@ -191,7 +164,7 @@ export class ProviderConfigLoader {
     }
 
     // Define the recommended order for providers
-    const recommendedOrder = ["zai", "minimax", "aliyun"]
+    const recommendedOrder = ["minimax"]
 
     return Array.from(this.providers.values()).sort((a, b) => {
       // Both recommended - use the defined order
@@ -244,8 +217,8 @@ export class ProviderConfigLoader {
       }
     }
 
-    // Fallback to zai if no provider is recommended
-    return this.providers.get("zai")
+    // Fallback to minimax if no provider is recommended
+    return this.providers.get("minimax")
   }
 
   /**
@@ -319,6 +292,3 @@ export function isProviderConfigReady(): boolean {
   const loader = getProviderConfigLoader()
   return loader.isReady()
 }
-
-// Re-export for backward compatibility
-export { LEGACY_ZAI_API_URL, LEGACY_ALIYUN_API_URL }

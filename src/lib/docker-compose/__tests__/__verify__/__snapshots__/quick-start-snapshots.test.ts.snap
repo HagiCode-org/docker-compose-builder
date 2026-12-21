@@ -28,7 +28,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # Anthropic 官方 API
       ANTHROPIC_AUTH_TOKEN: "test-token"
@@ -85,7 +85,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # Anthropic 官方 API
       ANTHROPIC_AUTH_TOKEN: "test-token"
@@ -349,7 +349,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # Anthropic 官方 API
       ANTHROPIC_AUTH_TOKEN: "test-token"
@@ -377,7 +377,7 @@ networks:
     driver: bridge"
 `;
 
-exports[`Quick Start Profiles - Complete File Verification with YAML Parsing > should generate valid YAML structure for ZAI provider (zh-CN) > quick-start-zai-zh-CN 1`] = `
+exports[`Quick Start Profiles - Complete File Verification with YAML Parsing > should generate valid YAML structure for MiniMax provider (zh-CN) > quick-start-minimax-zh-CN 1`] = `
 "# Hagicode Docker Compose 配置
 # 由 Docker Compose 生成器自动生成
 # 生成时间: 2024/1/1 00:00:00
@@ -405,12 +405,13 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
-      # 智谱 AI (ZAI) - 使用 Anthropic 兼容 API
+      # MiniMax - 使用 Anthropic 兼容 API
+      # MiniMax 提供的 Claude API 兼容服务
       ANTHROPIC_AUTH_TOKEN: "test-token"
-      ANTHROPIC_URL: "https://open.bigmodel.cn/api/anthropic"
-      # API 提供商：智谱 AI (ZAI)
+      ANTHROPIC_URL: "https://api.minimaxi.com/anthropic"
+      # API 提供商：MiniMax
     ports:
       - "8080:45000"
     volumes:
@@ -462,7 +463,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # 自定义 Anthropic 兼容 API
       ANTHROPIC_AUTH_TOKEN: "test-token"
@@ -519,7 +520,7 @@ services:
       # ==================================================
       # Claude Runtime Configuration
       # All providers use ANTHROPIC_AUTH_TOKEN
-      # ANTHROPIC_URL is set for ZAI, Aliyun, and custom providers
+      # ANTHROPIC_URL is set for every provider except Anthropic Official
       # ==================================================
       # Anthropic Official API
       ANTHROPIC_AUTH_TOKEN: "test-token"
@@ -575,7 +576,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # Anthropic 官方 API
       ANTHROPIC_AUTH_TOKEN: "test-token"

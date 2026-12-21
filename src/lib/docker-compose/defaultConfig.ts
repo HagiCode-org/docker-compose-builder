@@ -16,8 +16,8 @@ export const defaultConfig: DockerComposeConfig = {
   databaseType: "sqlite",
   licenseKeyType: "public",
   licenseKey: "D76B5C-EC0A70-AEA453-BC9414-0A198D-V3",
-  // Anthropic API Configuration (default to Zhipu AI)
-  anthropicApiProvider: "zai",
+  // Anthropic API Configuration (default to MiniMax)
+  anthropicApiProvider: "minimax",
   anthropicAuthToken: "",
   anthropicUrl: "",
   // Codex Runtime Configuration (default to empty strings)

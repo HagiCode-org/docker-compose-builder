@@ -2,7 +2,7 @@ import { describe, it, expect } from "vite-plus/test"
 
 import { getBuilderMessage } from "@/i18n/resources"
 import { generateYAML } from "../../generator"
-import { createQuickStartConfig, createZaiProviderConfig, createAnthropicProviderConfig, createCustomProviderConfig, createMockConfig, FIXED_DATE } from "../helpers/config"
+import { createQuickStartConfig, createMiniMaxProviderConfig, createAnthropicProviderConfig, createCustomProviderConfig, createMockConfig, FIXED_DATE } from "../helpers/config"
 import { validateDockerComposeStructure, hasService, hasVolume, hasNetwork, hasEnvVar, getServiceEnvVar, getServiceImage, getServicePorts, getServiceVolumes } from "../helpers/yaml"
 
 describe("Quick Start Profiles - Complete File Verification with YAML Parsing", () => {
@@ -106,8 +106,8 @@ describe("Quick Start Profiles - Complete File Verification with YAML Parsing", 
     expect(disabledYaml).toMatchSnapshot("quick-start-eula-disabled-zh-CN")
   })
 
-  it("should generate valid YAML structure for ZAI provider (zh-CN)", async () => {
-    const config = createZaiProviderConfig()
+  it("should generate valid YAML structure for MiniMax provider (zh-CN)", async () => {
+    const config = createMiniMaxProviderConfig()
     const yaml = generateYAML(config, undefined, "zh-CN", FIXED_DATE)
 
     // 验证 YAML 结构
@@ -115,17 +115,17 @@ describe("Quick Start Profiles - Complete File Verification with YAML Parsing", 
     expect(validation.errors).toEqual([])
     expect(validation.valid).toBe(true)
 
-    // 验证 ZAI 特定的环境变量
+    // 验证 MiniMax 特定的环境变量
     expect(hasEnvVar(yaml, "hagicode", "ANTHROPIC_AUTH_TOKEN")).toBe(true)
     expect(hasEnvVar(yaml, "hagicode", "ANTHROPIC_URL")).toBe(true)
 
-    // 验证 ZAI URL
-    expect(getServiceEnvVar(yaml, "hagicode", "ANTHROPIC_URL")).toBe("https://open.bigmodel.cn/api/anthropic")
+    // 验证 MiniMax URL
+    expect(getServiceEnvVar(yaml, "hagicode", "ANTHROPIC_URL")).toBe("https://api.minimaxi.com/anthropic")
 
     // 验证注释
-    expect(yaml).toContain(`# ${getBuilderMessage("zh-CN", "docker-compose:generator.providers.zai.heading")}`)
+    expect(yaml).toContain(`# ${getBuilderMessage("zh-CN", "providers:providers.minimax.name")} - ${getBuilderMessage("zh-CN", "docker-compose:generator.providers.generic.compatibleLabel")}`)
 
-    expect(yaml).toMatchSnapshot("quick-start-zai-zh-CN")
+    expect(yaml).toMatchSnapshot("quick-start-minimax-zh-CN")
   })
 
   it("should generate valid YAML structure for Anthropic provider (zh-CN)", async () => {

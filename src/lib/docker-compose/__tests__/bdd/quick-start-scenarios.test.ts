@@ -2,7 +2,7 @@ import { describe, it, expect } from "vite-plus/test"
 
 import { getBuilderMessage } from "@/i18n/resources"
 import { generateYAML } from "../../generator"
-import { createQuickStartConfig, createZaiProviderConfig, createAnthropicProviderConfig, createCustomProviderConfig, FIXED_DATE } from "../helpers/config"
+import { createQuickStartConfig, createMiniMaxProviderConfig, createAnthropicProviderConfig, createCustomProviderConfig, FIXED_DATE } from "../helpers/config"
 
 describe("Docker Compose Generation: Quick Start Profile", () => {
   describe("Scenario 1: Minimal Configuration Generation", () => {
@@ -65,17 +65,17 @@ describe("Docker Compose Generation: Quick Start Profile", () => {
     })
   })
 
-  describe("Scenario 3: ZAI API Provider", () => {
-    it("Given a ZAI provider configuration, When generating YAML, Then ZAI-specific settings should be included", () => {
+  describe("Scenario 3: MiniMax API Provider", () => {
+    it("Given a MiniMax provider configuration, When generating YAML, Then MiniMax-specific settings should be included", () => {
       // Given
-      const config = createZaiProviderConfig()
+      const config = createMiniMaxProviderConfig()
 
       // When
       const result = generateYAML(config, undefined, "zh-CN", FIXED_DATE)
 
       // Then
-      expect(result).toContain(`# ${getBuilderMessage("zh-CN", "docker-compose:generator.providers.zai.heading")}`)
-      expect(result).toContain('ANTHROPIC_URL: "https://open.bigmodel.cn/api/anthropic"')
+      expect(result).toContain(`# ${getBuilderMessage("zh-CN", "providers:providers.minimax.name")} - ${getBuilderMessage("zh-CN", "docker-compose:generator.providers.generic.compatibleLabel")}`)
+      expect(result).toContain('ANTHROPIC_URL: "https://api.minimaxi.com/anthropic"')
       expect(result).toContain('ANTHROPIC_AUTH_TOKEN: "test-token"')
     })
   })

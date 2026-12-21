@@ -88,9 +88,9 @@ export function createLinuxNonRootConfig(overrides: Partial<DockerComposeConfig>
   })
 }
 
-export function createZaiProviderConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
+export function createMiniMaxProviderConfig(overrides: Partial<DockerComposeConfig> = {}): DockerComposeConfig {
   return createMockConfig({
-    anthropicApiProvider: "zai",
+    anthropicApiProvider: "minimax",
     ...overrides,
   })
 }

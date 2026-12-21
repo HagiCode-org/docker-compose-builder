@@ -23,7 +23,7 @@ export type ConfigProfile = "quick-start" | "full-custom"
  * Executor Type
  * Used for capability-level executor enablement only.
  *
- * - claude: Uses Anthropic-compatible API providers (Anthropic/ZAI/Aliyun/MiniMax/Volcengine/Custom)
+ * - claude: Uses Anthropic-compatible API providers (Anthropic/MiniMax/Volcengine/Custom)
  * - codex: Uses Codex runtime with CODEX_* environment variables
  * - opencode: Uses the managed OpenCode runtime contract
  */
@@ -35,11 +35,9 @@ export type ExecutorType = "claude" | "codex" | "opencode"
  * Different providers are distinguished by ANTHROPIC_URL
  *
  * Note: This is now a string type to allow for dynamic provider configurations
- * from the docs repository. Previously hardcoded as 'anthropic' | 'zai' | 'aliyun' | 'custom'
+ * from the docs repository. Previously hardcoded as a fixed union of provider IDs
  *
  * - anthropic: Anthropic official API (only needs ANTHROPIC_AUTH_TOKEN)
- * - zai: Zhipu AI (uses ANTHROPIC_AUTH_TOKEN + preset ANTHROPIC_URL)
- * - aliyun: Aliyun DashScope (uses ANTHROPIC_AUTH_TOKEN + preset ANTHROPIC_URL)
  * - minimax: MiniMax (uses ANTHROPIC_AUTH_TOKEN + preset ANTHROPIC_URL)
  * - volcengine: Volcengine (uses ANTHROPIC_AUTH_TOKEN + preset ANTHROPIC_URL)
  * - custom: Custom API (uses ANTHROPIC_AUTH_TOKEN + ANTHROPIC_URL)
@@ -56,8 +54,6 @@ export type { ProviderPreset } from "./providerConfigLoader"
 // Legacy hardcoded constants - kept for backward compatibility in fallback paths
 // These are now primarily used in the embedded backup configuration
 // New code should use ProviderConfigLoader to get these values
-export const ZAI_API_URL = "https://open.bigmodel.cn/api/anthropic"
-export const ALIYUN_API_URL = "https://coding.dashscope.aliyuncs.com/apps/anthropic"
 export const VOLCENGINE_API_URL = "https://ark.cn-beijing.volces.com/api/coding"
 export const OPENCODE_RUNTIME_HOME = "/home/hagicode"
 export const OPENCODE_CONFIG_TARGET_DIR = `${OPENCODE_RUNTIME_HOME}/.config/opencode`
@@ -130,7 +126,7 @@ export interface DockerComposeConfig {
   anthropicApiProvider: AnthropicApiProvider
   /** Anthropic API Token (used by all Claude providers) */
   anthropicAuthToken: string
-  /** API Endpoint URL (used by zai/custom providers) */
+  /** API Endpoint URL (used by the custom provider) */
   anthropicUrl: string
 
   // Codex Runtime Configuration (used when Codex executor is enabled)

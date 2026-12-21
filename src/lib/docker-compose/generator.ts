@@ -1,11 +1,9 @@
 import type { DockerComposeConfig } from "./types"
-import { localizeProviderPreset, type ProviderPreset } from "./providerConfigLoader"
+import { getBuiltInProviderPreset, localizeProviderPreset, type ProviderPreset } from "./providerConfigLoader"
 import {
   OPENCODE_AUTH_TARGET_FILE,
   OPENCODE_AUTH_TARGET_DIR,
   REGISTRIES,
-  ZAI_API_URL,
-  ALIYUN_API_URL,
   VOLCENGINE_API_URL,
   OPENCODE_CONFIG_TARGET_DIR,
   OPENCODE_CONFIG_TARGET_FILE,
@@ -34,17 +32,14 @@ function getProviderApiUrl(providerId: string, providerConfig?: ProviderPreset, 
     return null
   }
 
-  // If provider configuration is available, use it
-  if (providerConfig && providerConfig.apiUrl?.codingPlanForAnthropic) {
-    return providerConfig.apiUrl.codingPlanForAnthropic
+  // Use the passed-in provider configuration, or the bundled preset
+  const resolvedConfig = providerConfig ?? getBuiltInProviderPreset(providerId)
+  if (resolvedConfig?.apiUrl?.codingPlanForAnthropic) {
+    return resolvedConfig.apiUrl.codingPlanForAnthropic
   }
 
   // Legacy fallback for known providers
   switch (providerId) {
-    case "zai":
-      return ZAI_API_URL
-    case "aliyun":
-      return ALIYUN_API_URL
     case "volcengine":
       return VOLCENGINE_API_URL
     default:
@@ -73,10 +68,6 @@ function getProviderDisplayName(providerId: string, providerConfig: ProviderPres
   switch (providerId) {
     case "anthropic":
       return getLocalizedProviderFallback(language, providerId, "name", localizedProvider?.name ?? "Anthropic Official")
-    case "zai":
-      return getLocalizedProviderFallback(language, providerId, "name", localizedProvider?.name ?? "Zhipu AI (ZAI)")
-    case "aliyun":
-      return getLocalizedProviderFallback(language, providerId, "name", localizedProvider?.name ?? "Aliyun DashScope")
     case "custom":
       return getLocalizedProviderFallback(language, providerId, "name", localizedProvider?.name ?? "Custom Endpoint")
     case "minimax":
@@ -319,16 +310,6 @@ function buildProviderEnvVars(config: DockerComposeConfig, providerConfig: Provi
       lines.push(`      # ${translateGenerator(language, "docker-compose:generator.providers.anthropic.heading")}`)
       lines.push(`      ANTHROPIC_AUTH_TOKEN: "${config.anthropicAuthToken}"`)
       lines.push(`      # ${translateGenerator(language, "docker-compose:generator.providers.anthropic.noUrlHint")}`)
-    } else if (providerId === "zai") {
-      lines.push(`      # ${translateGenerator(language, "docker-compose:generator.providers.zai.heading")}`)
-      lines.push(`      ANTHROPIC_AUTH_TOKEN: "${config.anthropicAuthToken}"`)
-      lines.push(`      ANTHROPIC_URL: "${apiUrl}"`)
-      lines.push(`      # ${translateGenerator(language, "docker-compose:generator.providers.zai.providerLabel")}`)
-    } else if (providerId === "aliyun") {
-      lines.push(`      # ${translateGenerator(language, "docker-compose:generator.providers.aliyun.heading")}`)
-      lines.push(`      ANTHROPIC_AUTH_TOKEN: "${config.anthropicAuthToken}"`)
-      lines.push(`      ANTHROPIC_URL: "${apiUrl}"`)
-      lines.push(`      # ${translateGenerator(language, "docker-compose:generator.providers.aliyun.providerLabel")}`)
     } else if (providerId === "volcengine") {
       lines.push(`      # ${translateGenerator(language, "docker-compose:generator.providers.volcengine.heading")}`)
       lines.push(`      ANTHROPIC_AUTH_TOKEN: "${config.anthropicAuthToken}"`)

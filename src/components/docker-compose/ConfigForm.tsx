@@ -49,9 +49,10 @@ export function ConfigForm({ sections, onSelectSection, generatedAt }: ConfigFor
   const localizedCurrentProvider = useMemo(() => (currentProvider ? localizeProviderPreset(currentProvider, i18n.resolvedLanguage) : undefined), [currentProvider, i18n.resolvedLanguage])
 
   useEffect(() => {
-    if (!providersLoading && providers.length > 0 && (!config.anthropicApiProvider || config.anthropicApiProvider === "zai")) {
+    const isKnownProvider = providers.some((provider) => provider.providerId === config.anthropicApiProvider)
+    if (!providersLoading && providers.length > 0 && !isKnownProvider) {
       const recommendedProvider = providers.find((provider) => provider.recommended && provider.providerId !== "custom") || providers[0]
-      if (recommendedProvider && recommendedProvider.providerId !== "zai") {
+      if (recommendedProvider) {
         updateConfig("anthropicApiProvider", recommendedProvider.providerId)
       }
     }

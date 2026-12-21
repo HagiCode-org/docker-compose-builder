@@ -97,7 +97,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # Anthropic 官方 API
       ANTHROPIC_AUTH_TOKEN: "test-token"
@@ -163,7 +163,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # Anthropic 官方 API
       ANTHROPIC_AUTH_TOKEN: "test-token"
@@ -229,7 +229,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # Anthropic 官方 API
       ANTHROPIC_AUTH_TOKEN: "test-token"
@@ -304,7 +304,7 @@ services:
       # ==================================================
       # Claude 运行时配置
       # 所有提供商统一使用 ANTHROPIC_AUTH_TOKEN
-      # ZAI、阿里云和自定义提供商会额外设置 ANTHROPIC_URL
+      # 除 Anthropic 官方外，其他提供商都会额外设置 ANTHROPIC_URL
       # ==================================================
       # Anthropic 官方 API
       ANTHROPIC_AUTH_TOKEN: "test-token"
