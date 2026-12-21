@@ -253,17 +253,9 @@ generator:
     aliyun:
       heading: 阿里云 DashScope - 使用 Anthropic 兼容 API
       providerLabel: API 提供商：阿里云 DashScope
-      modelMapping: 模型映射（统一配置）
-      unifiedModelHaiku: Haiku  -> glm-4.7  （所有层级统一模型）
-      unifiedModelSonnet: Sonnet -> glm-4.7  （所有层级统一模型）
-      unifiedModelOpus: Opus   -> glm-4.7  （所有层级统一模型）
     volcengine:
       heading: 火山引擎 Coding Plan - 使用 Anthropic 兼容 API
       providerLabel: API 提供商：火山引擎 Coding Plan
-      modelMapping: 模型映射（统一配置）
-      unifiedModelHaiku: Haiku  -> glm-4.7  （所有层级统一模型）
-      unifiedModelSonnet: Sonnet -> glm-4.7  （所有层级统一模型）
-      unifiedModelOpus: Opus   -> glm-4.7  （所有层级统一模型）
     custom:
       heading: 自定义 Anthropic 兼容 API
       providerLabel: API 提供商：自定义端点

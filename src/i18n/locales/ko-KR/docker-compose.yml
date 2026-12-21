@@ -253,17 +253,9 @@ generator:
     aliyun:
       heading: Aliyun DashScope - Anthropic-compatible API을 사용합니다.
       providerLabel: 'API 제공자: Aliyun DashScope'
-      modelMapping: 모델 매핑(통합 구성)
-      unifiedModelHaiku: Haiku -> glm-4.7 (모든 계층의 통합 모델)
-      unifiedModelSonnet: Sonnet -> glm-4.7 (모든 계층에 대한 통합 모델)
-      unifiedModelOpus: Opus -> glm-4.7 (모든 계층에 대한 통합 모델)
     volcengine:
       heading: Volcengine Coding Plan - Anthropic-compatible API을 사용합니다.
       providerLabel: 'API 제공자: Volcengine Coding Plan'
-      modelMapping: 모델 매핑(통합 구성)
-      unifiedModelHaiku: Haiku -> glm-4.7 (모든 계층의 통합 모델)
-      unifiedModelSonnet: Sonnet -> glm-4.7 (모든 계층에 대한 통합 모델)
-      unifiedModelOpus: Opus -> glm-4.7 (모든 계층에 대한 통합 모델)
     custom:
       heading: 사용자 정의 Anthropic-compatible API
       providerLabel: 'API 제공자: 사용자 정의 엔드포인트'

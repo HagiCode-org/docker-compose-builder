@@ -12,17 +12,17 @@ providers:
   aliyun:
     name: Aliyun DashScope
     description: Aliyun DashScope によって提供される Claude 互換の API サービス
-    notes: すべての層にわたって統一された glm-4.7 モデル マッピングを使用します。
+    notes: プロバイダーのプラットフォームで発行された API キーが必要です。
     networkAdvice: Aliyun へのローカル接続が強化されている中国本土の展開に最適です。
   minimax:
     name: MiniMax
     description: MiniMax によって提供される Claude 互換の API サービス
-    notes: すべての層にわたって統一された MiniMax-M2.5 モデルを使用します。
+    notes: プロバイダーのプラットフォームで発行された API キーが必要です。
     networkAdvice: MiniMax Claude 互換ゲートウェイを好むユーザーに最適です。
   volcengine:
     name: Volcengine Coding Plan
     description: Volcengine によって提供される Claude 互換の API サービス
-    notes: すべての層にわたって統一された glm-4.7 モデル マッピングを使用します。
+    notes: プロバイダーのプラットフォームで発行された API キーが必要です。
     networkAdvice: Volcengine ネットワーク エントリ ポイントを好む展開に最適です。
   custom:
     name: カスタム API エンドポイント

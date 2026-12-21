@@ -253,17 +253,9 @@ generator:
     aliyun:
       heading: "&#10;阿里雲DashScope - 使用Anthropic 相容API&#10;"
       providerLabel: "&#10; API 供應商：阿里雲DashScope&#10;"
-      modelMapping: "&#10;模型映射（統一配置）"
-      unifiedModelHaiku: "&#10; Haiku -&gt; glm-4.7 （所有層級統一模型）&#10;"
-      unifiedModelSonnet: "&#10; Sonnet -&gt; glm-4.7 （所有層級統一模型）&#10;"
-      unifiedModelOpus: "&#10; Opus -&gt; glm-4.7 （所有層級統一模型）&#10;"
     volcengine:
       heading: "&#10;火山引擎Coding Plan - 使用Anthropic 相容API&#10;"
       providerLabel: "&#10; API 供應商：火山引擎Coding Plan&#10;"
-      modelMapping: "&#10;模型映射（統一配置）"
-      unifiedModelHaiku: "&#10; Haiku -&gt; glm-4.7 （所有層級統一模型）&#10;"
-      unifiedModelSonnet: "&#10; Sonnet -&gt; glm-4.7 （所有層級統一模型）&#10;"
-      unifiedModelOpus: "&#10; Opus -&gt; glm-4.7 （所有層級統一模型）&#10;"
     custom:
       heading: "&#10;自訂Anthropic 相容API&#10;"
       providerLabel: "&#10; API 提供者：自訂端點&#10;"

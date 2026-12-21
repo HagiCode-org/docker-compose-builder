@@ -12,17 +12,17 @@ providers:
   aliyun:
     name: Aliyun DashScope
     description: Aliyun DashScope에서 제공하는 Claude 호환 API 서비스
-    notes: 모든 계층에 걸쳐 통합된 glm-4.7 모델 매핑을 사용합니다.
+    notes: 공급자 플랫폼에서 발급한 API 키가 필요합니다.
     networkAdvice: Aliyun에 대한 로컬 연결이 더 강력한 중국 본토 배포에 가장 적합합니다.
   minimax:
     name: MiniMax
     description: MiniMax에서 제공하는 Claude 호환 API 서비스
-    notes: 모든 계층에서 통합 MiniMax-M2.5 모델을 사용합니다.
+    notes: 공급자 플랫폼에서 발급한 API 키가 필요합니다.
     networkAdvice: MiniMax Claude 호환 게이트웨이를 선호하는 사용자에게 가장 적합합니다.
   volcengine:
     name: Volcengine Coding Plan
     description: Volcengine에서 제공하는 Claude 호환 API 서비스
-    notes: 모든 계층에 걸쳐 통합된 glm-4.7 모델 매핑을 사용합니다.
+    notes: 공급자 플랫폼에서 발급한 API 키가 필요합니다.
     networkAdvice: Volcengine 네트워크 진입점을 선호하는 배포에 가장 적합합니다.
   custom:
     name: 사용자 정의 API 끝점

@@ -12,17 +12,17 @@ providers:
   aliyun:
     name: Aliyun DashScope
     description: Serviço API compatível com Claude fornecido por Aliyun DashScope
-    notes: Usa o mapeamento de modelo glm-4.7 unificado em todas as camadas.
+    notes: Requer uma chave de API emitida pela plataforma do provedor.
     networkAdvice: Melhor para implantações na China continental com conectividade local mais forte para Aliyun.
   minimax:
     name: MiniMax
     description: Serviço API compatível com Claude fornecido por MiniMax
-    notes: Usa o modelo MiniMax-M2.5 unificado em todas as camadas.
+    notes: Requer uma chave de API emitida pela plataforma do provedor.
     networkAdvice: Melhor para usuários que preferem o gateway compatível com MiniMax Claude.
   volcengine:
     name: Volcengine Coding Plan
     description: Serviço API compatível com Claude fornecido por Volcengine
-    notes: Usa o mapeamento de modelo glm-4.7 unificado em todas as camadas.
+    notes: Requer uma chave de API emitida pela plataforma do provedor.
     networkAdvice: Melhor para implantações que preferem um ponto de entrada de rede Volcengine.
   custom:
     name: Ponto final API personalizado

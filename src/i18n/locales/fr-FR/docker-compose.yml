@@ -253,17 +253,9 @@ generator:
     aliyun:
       heading: Aliyun DashScope - utilise un Anthropic-compatible API
       providerLabel: "API Fournisseur\_: Aliyun DashScope"
-      modelMapping: Cartographie de modèle (configuration unifiée)
-      unifiedModelHaiku: Haiku -> glm-4.7 (modèle unifié pour tous les niveaux)
-      unifiedModelSonnet: Sonnet -> glm-4.7 (Modèle unifié pour tous les niveaux)
-      unifiedModelOpus: Opus -> glm-4.7 (modèle unifié pour tous les niveaux)
     volcengine:
       heading: Volcengine Coding Plan - utilise un Anthropic-compatible API
       providerLabel: "API Fournisseur\_: Volcengine Coding Plan"
-      modelMapping: Cartographie de modèle (configuration unifiée)
-      unifiedModelHaiku: Haiku -> glm-4.7 (modèle unifié pour tous les niveaux)
-      unifiedModelSonnet: Sonnet -> glm-4.7 (Modèle unifié pour tous les niveaux)
-      unifiedModelOpus: Opus -> glm-4.7 (modèle unifié pour tous les niveaux)
     custom:
       heading: Personnalisé Anthropic-compatible API
       providerLabel: "Fournisseur API\_: point de terminaison personnalisé"
