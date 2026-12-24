@@ -8,6 +8,8 @@
 
 一个用于生成可直接使用的 Docker Compose 配置的网页表单，用来部署 HagiCode，让你无需手写 YAML 就能得到正确的 `docker-compose.yml`。
 
+> **服务公告：** builder.hagicode.com 上的托管版构建器已暂停，页面会显示一条横幅，引导用户使用 HagiCode 桌面应用。横幅提供 Windows 下载、桌面版历史版本的链接；仍需要容器部署的用户，可以通过横幅中的链接到 Site 仓库的 issues 反馈。
+
 ## 功能特性
 
 - **交互式配置表单**：分步配置，实时验证
