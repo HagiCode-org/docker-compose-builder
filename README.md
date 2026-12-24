@@ -8,6 +8,8 @@
 
 A web form that generates a ready-to-use Docker Compose configuration for deploying HagiCode, so you get a correct `docker-compose.yml` without writing YAML by hand.
 
+> **Service notice:** The hosted builder at builder.hagicode.com is paused, and its page shows a banner that points users to the HagiCode desktop app. The banner links to the Windows download, the desktop version history and the Site repository's issues for anyone who still needs a container deployment.
+
 ## Features
 
 - **Interactive Configuration Form**: Step-by-step configuration with real-time validation
