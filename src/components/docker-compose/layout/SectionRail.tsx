@@ -2,7 +2,7 @@ import { ArrowRight, Eye, TriangleAlert } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@hagicode/ui/card"
 import { cn } from "@/lib/utils"
 
 import { SectionStatusBadge } from "./SectionStatusBadge"

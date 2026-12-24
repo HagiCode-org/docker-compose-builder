@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@hagicode/ui/source.css";
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource/jetbrains-mono";
 
@@ -20,6 +21,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -58,6 +60,8 @@
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.648 0.2 131.684);
   --primary-foreground: oklch(0.986 0.031 120.757);
+  /* @hagicode/ui text in the brand colour (link buttons, badge links): the same green the app used before. */
+  --primary-text: var(--primary);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.97 0 0);
@@ -109,6 +113,16 @@
   --game-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
   --game-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
   --game-ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Surfaces from @hagicode/ui's shell.css: keep the flat look (white floating surfaces, ink tooltip). */
+  --shell-floating-surface-solid: var(--background);
+  --shell-floating-surface-bg: var(--background);
+  --shell-tooltip-bg: var(--foreground);
+  --shell-tooltip-fg: var(--background);
+  /* Badge destructive tones from @hagicode/ui: the app's 10% destructive tint with no border. */
+  --validation-error-bg: color-mix(in oklab, var(--destructive) 10%, transparent);
+  --validation-error-text: var(--destructive);
+  --validation-error-border: transparent;
 }
 
 .dark {
@@ -120,6 +134,7 @@
   --card-foreground: oklch(0.985 0 0);
   --primary: oklch(0.648 0.2 131.684);
   --primary-foreground: oklch(0.986 0.031 120.757);
+  --primary-text: var(--primary);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -160,6 +175,11 @@
   --game-success: oklch(0.7 0.15 145);
   --game-warning: oklch(0.7 0.12 85);
   --game-info: oklch(0.65 0.12 250);
+  --shell-floating-surface-solid: var(--background);
+  --shell-floating-surface-bg: var(--background);
+  --shell-tooltip-bg: var(--foreground);
+  --shell-tooltip-fg: var(--background);
+  --validation-error-bg: color-mix(in oklab, var(--destructive) 20%, transparent);
 }
 
 @layer base {

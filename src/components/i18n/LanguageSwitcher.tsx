@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@hagicode/ui/select"
 import { BUILDER_LANGUAGES, persistBuilderLanguage, resolveBuilderLanguageCode } from "@/i18n/config"
 
 export function LanguageSwitcher() {

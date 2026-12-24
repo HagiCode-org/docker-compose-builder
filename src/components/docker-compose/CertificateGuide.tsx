@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@hagicode/ui/collapsible"
 import { ChevronDown, ChevronUp, ShieldCheck, X } from "lucide-react"
 import { useTranslation } from "react-i18next"
 

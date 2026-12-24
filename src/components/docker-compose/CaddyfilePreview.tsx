@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@hagicode/ui/collapsible"
 import { SyntaxHighlighter } from "@/components/ui/syntax-highlighter"
 import { Check, ChevronDown, ChevronUp, Copy } from "lucide-react"
 import { useTheme } from "@/contexts/use-theme"

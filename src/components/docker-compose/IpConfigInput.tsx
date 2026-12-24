@@ -1,6 +1,6 @@
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@hagicode/ui/tooltip"
 import { isLocalhostHost, parseHostWithOptionalPort } from "@/validators/ipValidator"
 import { useTranslation } from "react-i18next"
 import { CircleHelp } from "lucide-react"

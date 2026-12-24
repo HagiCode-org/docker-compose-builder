@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { AlertTriangle, ArrowRight } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@hagicode/ui/card"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 

@@ -1,7 +1,7 @@
 import { AlertTriangle, CheckCircle2, Clock3, Focus } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@hagicode/ui/badge"
 import { cn } from "@/lib/utils"
 
 import type { WorkspaceSectionStatus } from "./workspaceSections"

@@ -19,7 +19,7 @@ vi.mock("react-i18next", () => ({
   }),
 }))
 
-vi.mock("@/components/ui/select", () => ({
+vi.mock("@hagicode/ui/select", () => ({
   Select: ({ value, children }: { value?: string; children: ReactNode }) => <div data-select-value={value}>{children}</div>,
   SelectTrigger: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   SelectValue: ({ placeholder }: { placeholder?: string }) => <span>{placeholder}</span>,

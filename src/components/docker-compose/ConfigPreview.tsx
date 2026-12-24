@@ -10,8 +10,8 @@ import { copyToClipboard, downloadComposeYaml } from "@/lib/docker-compose/expor
 import type { RootState } from "@/lib/store"
 import { SyntaxHighlighter } from "@/components/ui/syntax-highlighter"
 import { Button } from "@/components/ui/button"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Badge } from "@/components/ui/badge"
+import { Alert, AlertDescription, AlertTitle } from "@hagicode/ui/alert"
+import { Badge } from "@hagicode/ui/badge"
 import { useTheme } from "@/contexts/use-theme"
 import { cn } from "@/lib/utils"
 import { isWorkspaceExportReady, type WorkspaceSection, type WorkspaceSectionId } from "@/components/docker-compose/layout/workspaceSections"
@@ -93,10 +93,10 @@ export function ConfigPreview({ sections, onSelectSection, generatedAt, classNam
       </div>
 
       {exportDisabled ? (
-        <Alert variant="destructive" className="rounded-2xl border-destructive/30 bg-destructive/5">
+        <Alert variant="destructive" className="rounded-2xl border-destructive/30 bg-destructive/5 *:data-[slot=alert-description]:text-destructive/90">
           <TriangleAlert className="size-4" />
           <AlertTitle>{t("docker-compose:configPreview.exportBlockedTitle")}</AlertTitle>
-          <AlertDescription>
+          <AlertDescription className="text-balance md:text-pretty">
             <p>{t("docker-compose:configPreview.exportBlockedDescription")}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {errorSections.map((section) => (
