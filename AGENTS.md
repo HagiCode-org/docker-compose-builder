@@ -54,6 +54,7 @@ Requires Node.js `>=24`. `dev`, `build`, and `test` run `prepare:i18n` first. Te
 - Keep `@hagicode/hagilight` and `@hagicode/hagilight-core` on the same exact version; do not re-add inline analytics scripts or a hand-maintained `public/robots.txt` (hagilight generates robots and the sitemap index).
 - CI (`.github/workflows/ci.yml`, on PRs) runs `pnpm install`, `pnpm run check:registry`, snapshot-file check, `pnpm run build`, `pnpm run test:static-output`, `pnpm test`, and a guard that bans Azure ACR tokens in `src`/READMEs; keep those passing.
 - Prefer composable UI changes on top of the existing React, Tailwind, and shadcn-style patterns.
+- Shared UI controls come from `@hagicode/ui` (pinned to an exact version in `package.json`). House tweaks go in thin wrappers under `src/components/ui/` (as `button`, `input` and `label` do), not in re-added shadcn primitives that the package already provides.
 - Workflow form `local-hub-source` (see `hagi:repo-workflow`): commit on `main` and `git push origin main` to the NAS, which relays to GitHub. Never push to the GitHub remote directly, and never force-push.
 
 ## References
