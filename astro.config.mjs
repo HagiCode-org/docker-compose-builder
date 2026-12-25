@@ -17,7 +17,7 @@ export default defineConfig({
   site: "https://builder.hagicode.com",
   base,
   output: "static",
-  integrations: [react(), hagilight({ rss: { locales: rssLocales, getFeed: "./src/rss-feed.ts" } })],
+  integrations: [react(), hagilight({ rss: { locales: rssLocales, getFeed: "./src/rss-feed.ts" }, analytics: { posthog: { enabled: false } } })],
   vite: {
     plugins: [tailwindcss()],
     ssr: {

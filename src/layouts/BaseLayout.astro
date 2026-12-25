@@ -14,6 +14,8 @@ import {
 } from "@/lib/seo/schema-generator";
 import Analytics51LA from "@hagicode/hagilight-core/Analytics51LA";
 import GoogleAnalytics from "@hagicode/hagilight-core/GoogleAnalytics";
+import CookieConsent from "@hagicode/hagilight-core/CookieConsent";
+import PostHog from "@hagicode/hagilight-core/PostHog";
 import SiteChrome from "@/components/SiteChrome.astro";
 import "../index.css";
 
@@ -70,12 +72,14 @@ const alternateLocales = SUPPORTED_BUILDER_LANGUAGE_CODES.filter(
     <script type="application/ld+json" set:html={JSON.stringify(generateOrganizationSchema())} />
     <script type="application/ld+json" set:html={JSON.stringify(generateSoftwareApplicationSchema())} />
 
-    <Analytics51LA siteId={analyticsId} />
-    <GoogleAnalytics measurementId={googleAnalyticsId} />
+    <Analytics51LA siteId={analyticsId} consent={true} />
+    <PostHog framework="astro" consent={true} />
+    <GoogleAnalytics measurementId={googleAnalyticsId} consent={true} />
   </head>
   <body>
     <slot />
     <SiteChrome />
+    <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale={DEFAULT_BUILDER_LANGUAGE} />
     <noscript>
       <style>
         .builder-workspace {

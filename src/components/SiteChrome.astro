@@ -16,11 +16,11 @@ const otherLocales = SUPPORTED_BUILDER_LANGUAGE_CODES.filter((locale) => locale 
 ---
 
 <div class="builder-chrome" data-builder-chrome data-default-locale={DEFAULT_BUILDER_LANGUAGE}>
-  <Footer locale={DEFAULT_BUILDER_LANGUAGE} links={links} />
+  <Footer consent locale={DEFAULT_BUILDER_LANGUAGE} links={links} />
   {
     otherLocales.map((locale) => (
       <template data-footer-locale={locale}>
-        <Footer locale={locale} links={links} />
+        <Footer consent locale={locale} links={links} />
       </template>
     ))
   }

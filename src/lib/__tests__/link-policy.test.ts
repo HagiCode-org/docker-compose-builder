@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test"
 
-import { getExternalLinkRel, isFirstPartyHref } from "../link-policy"
+import { getExternalLinkRel } from "../link-policy"
 
 describe("first-party link policy", () => {
   it.each([
@@ -11,7 +11,7 @@ describe("first-party link policy", () => {
     "https://github.com/hagicode-org/site/issues",
     "/index-catalog.json",
   ])("classifies %s as first-party", (href) => {
-    expect(isFirstPartyHref(href)).toBe(true)
+    expect(getExternalLinkRel(href)).toBe("noopener")
     expect(getExternalLinkRel(href)).toBe("noopener")
   })
 
@@ -24,7 +24,7 @@ describe("first-party link policy", () => {
     "//evil.example/hagicode.com",
     "javascript:alert(1)",
   ])("classifies %s as third-party", (href) => {
-    expect(isFirstPartyHref(href)).toBe(false)
+    expect(getExternalLinkRel(href)).toBe("noopener noreferrer")
     expect(getExternalLinkRel(href)).toBe("noopener noreferrer")
   })
 

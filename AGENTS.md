@@ -37,7 +37,7 @@ Requires Node.js `>=24`. `dev`, `build`, and `test` run `prepare:i18n` first. Te
 - `src/lib/docker-compose/`: generator, validation, defaults, and core types
 - `src/lib/docker-compose/__tests__/`: unit, BDD, and snapshot coverage
 - `src/i18n/locales/<locale>/<namespace>.yml`: i18n source of truth (hagi18n, `hagi18n.yaml`); `src/i18n/generated-locales/` is generated JSON, never hand-edit
-- `src/lib/link-policy.ts`: first-party link policy for external-link `rel` attributes (used by `Header/NavigationLinks.tsx`)
+- `src/lib/link-policy.ts`: `rel` for external links, a thin wrapper over `classifyLink`/`getLinkRel` from `@hagicode/hagilight-core/links` (used by `Header/NavigationLinks.tsx`)
 - `src/__tests__/`: hydration integration tests
 - `src/rss-feed.ts`: RSS feed content callback used by `hagilight()`; `/rss.xml` is always the English feed
 - `src/components/SiteChrome.astro`: hagilight default Footer + PromotoBanner (footer is pre-rendered per locale; keep exactly one live `<footer>`)
