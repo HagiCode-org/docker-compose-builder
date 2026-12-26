@@ -93,7 +93,6 @@ describe("builder schema-generator", () => {
     const organization = JSON.parse(document.getElementById("json-ld-Organization")?.textContent ?? "{}")
     const webApplication = JSON.parse(document.getElementById("json-ld-WebApplication")?.textContent ?? "{}")
 
-    expect(organization.sameAs).toContain("https://trait.hagicode.com/")
     expect(webApplication.isPartOf.url).toBe("https://hagicode.com/")
   })
 })

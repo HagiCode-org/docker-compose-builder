@@ -4,7 +4,6 @@ const HAGICODE_MAIN_URL = "https://hagicode.com/"
 const HAGICODE_DOCS_URL = "https://docs.hagicode.com/"
 const HAGICODE_COST_URL = "https://cost.hagicode.com/"
 const HAGICODE_SOUL_URL = "https://soul.hagicode.com/"
-const HAGICODE_TRAIT_URL = "https://trait.hagicode.com/"
 
 interface SiteReference {
   "@type": "WebSite"
@@ -99,7 +98,7 @@ export function generateOrganizationSchema(): OrganizationSchema {
     name: siteConfig.organization.name,
     url: siteConfig.organization.url,
     description: "Open source tools for developers",
-    sameAs: [siteConfig.githubUrl, HAGICODE_MAIN_URL, HAGICODE_DOCS_URL, HAGICODE_COST_URL, HAGICODE_SOUL_URL, HAGICODE_TRAIT_URL],
+    sameAs: [siteConfig.githubUrl, HAGICODE_MAIN_URL, HAGICODE_DOCS_URL, HAGICODE_COST_URL, HAGICODE_SOUL_URL],
   }
 }
 
