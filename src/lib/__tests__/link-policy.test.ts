@@ -16,7 +16,7 @@ describe("first-party link policy", () => {
   })
 
   it.each([
-    "https://discord.gg/qY662sJK",
+    "https://discord.gg/b5kDHUcUZY",
     "https://hagicode.com.evil.example/",
     "https://nothagicode.com/",
     "https://example.com/hagicode.com",

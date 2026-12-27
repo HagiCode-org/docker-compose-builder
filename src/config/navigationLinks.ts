@@ -21,7 +21,7 @@ export const NAVIGATION_LINKS = {
     external: true,
   },
   discord: {
-    url: "https://discord.gg/qY662sJK",
+    url: "https://discord.gg/b5kDHUcUZY",
     labelKey: "common:header.navigation.discord",
     icon: MessageSquare,
     external: true,
