@@ -1,130 +1,73 @@
 import clarity from "@microsoft/clarity"
+import { getConsent, onConsentChange, type ConsentState } from "@hagicode/hagilight-core/consent"
 
-// Configuration interface for Clarity
-export interface ClarityConfig {
-  projectId: string
-  tag?: string
-  regions?: string
-  upload?: {
-    endpoint?: string
-    maxEvents?: number
-    maxBufferSize?: number
+/*
+ * Microsoft Clarity records session replay, so it follows the same consent record as the providers in the shared
+ * popup. The shared gate only knows Google Analytics, 51LA and PostHog, so Clarity is gated here.
+ */
+const PROJECT_ID = "v6zgmrg1q7"
+const COOKIES = ["_clck", "_clsk"]
+const SESSION_KEY = "_cltk"
+
+type ClarityWindow = Window & { clarity?: (command: string) => void }
+
+/** Cookies sit on the site's parent domain, so each domain level of the host is expired. */
+function clearClarityStorage() {
+  const labels = window.location.hostname.split(".")
+  const domains = ["", ...labels.map((_, index) => `; Domain=.${labels.slice(index).join(".")}`)]
+  for (const name of COOKIES) {
+    for (const domain of domains) document.cookie = `${name}=; Path=/; Max-Age=0${domain}`
+  }
+  try {
+    window.sessionStorage.removeItem(SESSION_KEY)
+  } catch {
+    // Storage blocked: nothing was written either.
   }
 }
 
-// Consent types for Clarity
-export type ConsentType = "all" | "analytics" | "none"
+/**
+ * Loads Clarity only once the visitor has accepted analytics. Withdrawing tells Clarity to stop, clears its storage
+ * and reloads, because a loaded recorder cannot be removed from the page. Returns a function that unsubscribes.
+ */
+export function initializeClarity(reload: () => void = () => window.location.reload()): () => void {
+  let started = false
 
-class ClarityService {
-  private static instance: ClarityService
-  private initialized: boolean = false
-  private config: ClarityConfig | null = null
-
-  // Singleton instance getter
-  public static getInstance(): ClarityService {
-    if (!ClarityService.instance) {
-      ClarityService.instance = new ClarityService()
-    }
-    return ClarityService.instance
-  }
-
-  // Initialize Clarity with configuration
-  public initialize(config: ClarityConfig): void {
-    if (this.initialized) {
-      console.warn("Clarity has already been initialized")
-      return
-    }
-
-    this.config = config
-    clarity.init(config.projectId)
-    this.initialized = true
-
-    console.log("Clarity initialized with projectId:", config.projectId)
-  }
-
-  // Check if Clarity is active and initialized
-  public isActive(): boolean {
-    return this.initialized
-  }
-
-  // Get current configuration
-  public getConfig(): ClarityConfig | null {
-    return this.config
-  }
-
-  // Identify user with custom session ID, page ID, and friendly name
-  public identifyUser(userId: string, customSessionId?: string, customPageId?: string, friendlyName?: string): void {
-    if (!this.initialized) {
-      console.warn("Clarity not initialized - call initialize() first")
-      return
-    }
-
-    clarity.identify(userId, customSessionId, customPageId, friendlyName)
-    console.log("Clarity user identified:", userId)
-  }
-
-  // Set custom tag
-  public setTag(tag: string, value: string | string[]): void {
-    if (!this.initialized) {
-      console.warn("Clarity not initialized - call initialize() first")
-      return
-    }
-
-    clarity.setTag(tag, value)
-    console.log("Clarity tag set:", tag, value)
-  }
-
-  // Set consent (simple mode)
-  public setConsent(consent: boolean): void {
-    if (!this.initialized) {
-      console.warn("Clarity not initialized - call initialize() first")
-      return
-    }
-
-    clarity.consent(consent)
-    console.log("Clarity consent set:", consent)
-  }
-
-  // Set consent (GDPR mode with granular control)
-  public setConsentV2(consent: ConsentType): void {
-    if (!this.initialized) {
-      console.warn("Clarity not initialized - call initialize() first")
-      return
-    }
-
-    switch (consent) {
-      case "all":
-        clarity.consentV2({
-          ad_Storage: "granted",
-          analytics_Storage: "granted",
-        })
-        console.log("Clarity consent set to: all")
-        break
-      case "analytics":
-        clarity.consentV2({
-          ad_Storage: "denied",
-          analytics_Storage: "granted",
-        })
-        console.log("Clarity consent set to: analytics")
-        break
-      case "none":
-        clarity.consentV2({
-          ad_Storage: "denied",
-          analytics_Storage: "denied",
-        })
-        console.log("Clarity consent set to: none")
-        break
+  const apply = ({ analytics }: ConsentState) => {
+    if (analytics === "granted") {
+      if (started) return
+      started = true
+      clarity.init(PROJECT_ID)
+      // The popup asks for analytics only, never for advertising.
+      clarity.consentV2({ ad_Storage: "denied", analytics_Storage: "granted" })
+    } else if (started) {
+      started = false
+      clarity.consentV2({ ad_Storage: "denied", analytics_Storage: "denied" })
+      ;(window as ClarityWindow).clarity?.("stop")
+      clearClarityStorage()
+      reload()
     }
   }
+
+  const unsubscribe = onConsentChange(apply)
+  apply(getConsent())
+  return unsubscribe
 }
 
-// Helper function to initialize Clarity with fixed project ID
-export function initializeClarity(): ClarityService {
-  const service = ClarityService.getInstance()
-  service.initialize({
-    projectId: "v6zgmrg1q7", // Fixed project ID
-  })
-  return service
-}
+/** The shared popup cannot list Clarity as a provider, so its name and storage are added to the analytics details. */
+export function discloseClarityInConsentPopup(root: ParentNode = document) {
+  const category = root.querySelector(".hagilight-consent__category--analytics")
+  const intro = category?.querySelector("p")
+  const list = category?.querySelector("ul")
+  if (!intro || !list) return
 
-export { ClarityService }
+  intro.textContent = (intro.textContent ?? "").replace(/\)$/, ", Microsoft Clarity)")
+  for (const [name, kind] of [...COOKIES.map((cookie) => [cookie, "cookie"]), [SESSION_KEY, "sessionStorage"]]) {
+    const item = document.createElement("li")
+    const code = document.createElement("code")
+    const label = document.createElement("span")
+    code.textContent = name
+    label.textContent = kind
+    item.append(code, " ", label)
+    list.append(item)
+  }
+}

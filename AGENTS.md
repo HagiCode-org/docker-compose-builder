@@ -37,6 +37,7 @@ Requires Node.js `>=24`. `dev`, `build`, and `test` run `prepare:i18n` first. Te
 - `src/lib/docker-compose/`: generator, validation, defaults, and core types
 - `src/lib/docker-compose/__tests__/`: unit, BDD, and snapshot coverage
 - `src/i18n/locales/<locale>/<namespace>.yml`: i18n source of truth (hagi18n, `hagi18n.yaml`); `src/i18n/generated-locales/` is generated JSON, never hand-edit
+- `src/services/clarityService.ts`: consent gate for Microsoft Clarity (session replay), which the shared `CookieConsent` popup does not know; it also adds Clarity to the popup details. Never load an analytics SDK outside a consent gate
 - `src/lib/link-policy.ts`: `rel` for external links, a thin wrapper over `classifyLink`/`getLinkRel` from `@hagicode/hagilight-core/links` (used by `Header/NavigationLinks.tsx`)
 - `src/__tests__/`: hydration integration tests
 - `src/rss-feed.ts`: RSS feed content callback used by `hagilight()`; `/rss.xml` is always the English feed

@@ -80,6 +80,12 @@ const alternateLocales = SUPPORTED_BUILDER_LANGUAGE_CODES.filter(
     <slot />
     <SiteChrome />
     <CookieConsent providers={['googleAnalytics', 'fiftyOneLa', 'posthog']} locale={DEFAULT_BUILDER_LANGUAGE} />
+    <script>
+      import { discloseClarityInConsentPopup } from "@/services/clarityService";
+
+      // A module script runs after parsing, so the popup is in the document.
+      discloseClarityInConsentPopup();
+    </script>
     <noscript>
       <style>
         .builder-workspace {
