@@ -28,7 +28,7 @@ A web form that generates a ready-to-use Docker Compose configuration for deploy
 ## Quick Start
 
 1. Open [builder.hagicode.com](https://builder.hagicode.com/).
-2. Fill in the form step by step: basic settings, license, executors, volume mounts and, if you want it, HTTPS.
+2. Fill in the form step by step: basic settings, license, executors, volume mounts and, if you want it, HTTPS. Tick the EULA box to have `ACCEPT_EULA: "Y"` written into the file.
 3. Copy or download the generated `docker-compose.yml`. If you enabled HTTPS, also copy the Caddyfile and save it as `Caddyfile` next to the compose file.
 4. In that folder, start HagiCode with Docker Compose:
 
@@ -135,7 +135,7 @@ The generator creates a complete `docker-compose.yml` file with:
 - Hagicode application service
 - Network configuration
 - Volume definitions
-- Health check configurations
+- A health check on the Caddy proxy when HTTPS is enabled
 - Environment variables
 - SQLite connection settings stored inside the `hagicode` service
 - Explicit Claude, Codex, and OpenCode executor branches when those capabilities are enabled
