@@ -1,3 +1,4 @@
+import { DEFAULT_FIFTY_ONE_LA_ID } from '@hagicode/hagilight-core/analytics-setup';
 import path from "node:path"
 
 import react from "@astrojs/react"
@@ -29,7 +30,7 @@ export default defineConfig({
       },
     },
     define: {
-      "import.meta.env.VITE_51LA_ID": JSON.stringify(process.env.VITE_51LA_ID || "L6b88a5yK4h2Xnci"),
+      "import.meta.env.VITE_51LA_ID": JSON.stringify(process.env.VITE_51LA_ID || DEFAULT_FIFTY_ONE_LA_ID),
     },
   },
   build: {
