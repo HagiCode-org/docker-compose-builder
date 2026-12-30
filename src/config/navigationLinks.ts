@@ -1,3 +1,4 @@
+import { DISCORD_INVITE_URL } from '@hagicode/hagilight-core/qq-group';
 import { BookOpen, Globe, Github, MessageSquare } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
@@ -21,7 +22,7 @@ export const NAVIGATION_LINKS = {
     external: true,
   },
   discord: {
-    url: "https://discord.gg/b5kDHUcUZY",
+    url: DISCORD_INVITE_URL,
     labelKey: "common:header.navigation.discord",
     icon: MessageSquare,
     external: true,
