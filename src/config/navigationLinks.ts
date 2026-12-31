@@ -1,4 +1,4 @@
-import { DISCORD_INVITE_URL } from '@hagicode/hagilight-core/qq-group';
+import { DISCORD_INVITE_URL, QQ_GROUPS } from '@hagicode/hagilight-core/qq-group';
 import { BookOpen, Globe, Github, MessageSquare } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
@@ -31,7 +31,7 @@ export const NAVIGATION_LINKS = {
     url: null,
     labelKey: "common:header.navigation.qqGroup",
     icon: null,
-    groupNumber: "610394020",
+    groupNumber: QQ_GROUPS.main.number,
     action: "copy",
   },
 } as const

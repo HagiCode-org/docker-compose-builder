@@ -1,4 +1,5 @@
 import type { DockerComposeConfig } from "./types"
+import { DISCORD_INVITE_URL, QQ_GROUPS } from "@hagicode/hagilight-core/qq-group"
 import { getBuiltInProviderPreset, localizeProviderPreset, type ProviderPreset } from "./providerConfigLoader"
 import {
   OPENCODE_AUTH_TARGET_FILE,
@@ -359,8 +360,8 @@ export function buildHeader(_config: DockerComposeConfig, language: string, now:
   lines.push(`# ${translateGenerator(language, "docker-compose:generator.support.title")}`)
   lines.push("# ==================================================")
   lines.push(`# ${translateGenerator(language, "docker-compose:generator.support.description")}`)
-  lines.push(`# - ${translateGenerator(language, "docker-compose:generator.support.qqGroup")}: ${translateGenerator(language, "docker-compose:generator.support.qqNumber")}`)
-  lines.push(`# - ${translateGenerator(language, "docker-compose:generator.support.discord")}: ${translateGenerator(language, "docker-compose:generator.support.discordLink")}`)
+  lines.push(`# - ${translateGenerator(language, "docker-compose:generator.support.qqGroup")}: ${QQ_GROUPS.main.number}`)
+  lines.push(`# - ${translateGenerator(language, "docker-compose:generator.support.discord")}: ${DISCORD_INVITE_URL}`)
   lines.push(`# - ${translateGenerator(language, "docker-compose:generator.support.assistance")}`)
   lines.push(`# - ${translateGenerator(language, "docker-compose:generator.support.share")}`)
   lines.push("")

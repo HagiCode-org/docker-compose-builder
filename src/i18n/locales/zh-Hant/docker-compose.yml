@@ -219,9 +219,7 @@ generator:
     title: "&#10;支援訊息&#10;"
     description: "&#10;如果您遇到任何問題或需要技術支援："
     qqGroup: "&#10;加入我們的QQ 群&#10;"
-    qqNumber: "&#10; 610394020&#10;"
     discord: "&#10;加入我們的Discord 社區&#10;"
-    discordLink: "&#10; https://discord.gg/b5kDHUcUZY&#10;"
     assistance: "&#10;我們提供即時協助和解決方案&#10;"
     share: "&#10;分享您的經驗並與其他使用者交流&#10;"
   caddyfile:

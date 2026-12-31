@@ -219,9 +219,7 @@ generator:
     title: Información de soporte
     description: 'Si tiene algún problema o necesita soporte técnico:'
     qqGroup: Únase a nuestro grupo QQ
-    qqNumber: '610394020'
     discord: Únase a nuestra comunidad Discord
-    discordLink: https://discord.gg/b5kDHUcUZY
     assistance: Brindamos asistencia y soluciones en tiempo real.
     share: Comparte tus experiencias y conecta con otros usuarios
   caddyfile:
