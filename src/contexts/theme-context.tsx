@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useSyncExternalStore } from "react"
+import { setThemeMode } from "@hagicode/hagilight-core/theme"
 import { ThemeContext, type Theme } from "@/contexts/use-theme"
 
 const THEME_CHANGE_EVENT = "hagicode:theme-changed"
@@ -37,11 +38,8 @@ export function ThemeProvider({ children, defaultTheme = "dark" }: { children: R
   )
   const setTheme = useCallback((nextTheme: Theme) => {
     sessionTheme = nextTheme
-    try {
-      window.localStorage.setItem("theme", nextTheme)
-    } catch {
-      // Keep the in-memory theme if browser storage is unavailable.
-    }
+    // Stores the choice under the existing `theme` key and applies it to <html>, through hagilight-core.
+    setThemeMode(nextTheme, { storageKey: "theme" })
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT))
   }, [])
 

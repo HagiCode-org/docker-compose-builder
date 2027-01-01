@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
+import { resolveHeader } from "@hagicode/hagilight-core/header"
 import { ExternalLink, Menu, X, MessageCircle } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -13,10 +14,13 @@ interface NavigationLinksProps {
 }
 
 export function NavigationLinks({ className = "" }: NavigationLinksProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const externalLinks = [NAVIGATION_LINKS.officialSite, NAVIGATION_LINKS.officialDocs, NAVIGATION_LINKS.discord, NAVIGATION_LINKS.githubRepo]
+  // Built-in HagiCode download button. Product Docs and GitHub are left out: officialDocs and githubRepo already cover them.
+  const downloadLink = resolveHeader(i18n.resolvedLanguage ?? i18n.language, { links: { siteId: "compose-builder" } })
+    .actions.find((link) => link.id === "downloadClient")
 
   const handleCopyQQNumber = async () => {
     try {
@@ -65,7 +69,19 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className={`hidden md:flex items-center gap-2 ${className}`}>
+      <nav className={`hidden xl:flex items-center gap-2 ${className}`}>
+        {downloadLink && (
+          <a
+            href={downloadLink.href}
+            target={downloadLink.target}
+            rel={downloadLink.rel}
+            {...downloadLink.analytics}
+            className="flex items-center gap-1.5 text-sm font-medium text-foreground bg-accent/50 hover:bg-accent px-3 py-1.5 rounded-lg transition-all duration-200 whitespace-nowrap"
+          >
+            <span>{downloadLink.label}</span>
+          </a>
+        )}
+
         {externalLinks.map((link) => (
           <a
             key={link.labelKey}
@@ -100,7 +116,7 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
       </nav>
 
       {/* Mobile Navigation */}
-      <div className="md:hidden" ref={menuRef}>
+      <div className="xl:hidden" ref={menuRef}>
         <Button variant="ghost" size="sm" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label={t("common:header.navigation.menuToggle")} aria-expanded={isMenuOpen} className="h-8 px-2">
           {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </Button>
@@ -112,6 +128,19 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
             role="navigation"
             aria-label={t("common:header.navigation.menu")}
           >
+            {downloadLink && (
+              <a
+                href={downloadLink.href}
+                target={downloadLink.target}
+                rel={downloadLink.rel}
+                {...downloadLink.analytics}
+                className="flex items-center gap-3 px-4 py-3 text-sm font-medium hover:bg-accent rounded-xl transition-all duration-200"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span>{downloadLink.label}</span>
+              </a>
+            )}
+
             {externalLinks.map((link) => (
               <a
                 key={link.labelKey}
