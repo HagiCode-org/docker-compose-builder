@@ -69,7 +69,7 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className={`hidden min-[1440px]:flex items-center gap-2 ${className}`}>
+      <nav className={`hidden min-[1720px]:flex items-center gap-2 whitespace-nowrap ${className}`}>
         {downloadLink && (
           <a
             href={downloadLink.href}
@@ -116,7 +116,18 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
       </nav>
 
       {/* Mobile Navigation */}
-      <div className="min-[1440px]:hidden" ref={menuRef}>
+      <div className="flex items-center gap-2 min-[1720px]:hidden" ref={menuRef}>
+        {downloadLink && (
+          <a
+            href={downloadLink.href}
+            target={downloadLink.target}
+            rel={downloadLink.rel}
+            {...downloadLink.analytics}
+            className="hidden sm:inline-flex items-center text-sm font-medium text-foreground bg-accent/50 hover:bg-accent px-3 py-1.5 rounded-lg whitespace-nowrap"
+          >
+            {downloadLink.label}
+          </a>
+        )}
         <Button variant="ghost" size="sm" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label={t("common:header.navigation.menuToggle")} aria-expanded={isMenuOpen} className="h-8 px-2">
           {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </Button>

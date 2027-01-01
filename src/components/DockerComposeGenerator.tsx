@@ -161,8 +161,8 @@ export function DockerComposeGenerator({ initialRenderTime }: { initialRenderTim
                 <Dock className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <h1 className="text-lg font-bold tracking-tight">{t("common:header.title")}</h1>
-                <p className="hidden text-sm text-muted-foreground sm:block">{t("common:workspace.headerSubtitle")}</p>
+                <h1 className="text-lg font-bold tracking-tight min-[1720px]:whitespace-nowrap">{t("common:header.title")}</h1>
+                <p className="hidden text-sm text-muted-foreground sm:max-[1719px]:block">{t("common:workspace.headerSubtitle")}</p>
               </div>
             </div>
             <NavigationLinks />
