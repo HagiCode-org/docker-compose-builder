@@ -16,7 +16,7 @@ export const NAVIGATION_LINKS = {
     external: true,
   },
   githubRepo: {
-    url: "https://github.com/HagiCode-org/site",
+    url: "https://github.com/HagiCode-org/docker-compose-builder",
     labelKey: "common:header.navigation.githubRepo",
     icon: Github,
     external: true,

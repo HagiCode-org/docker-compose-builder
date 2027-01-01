@@ -69,7 +69,7 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className={`hidden xl:flex items-center gap-2 ${className}`}>
+      <nav className={`hidden min-[1440px]:flex items-center gap-2 ${className}`}>
         {downloadLink && (
           <a
             href={downloadLink.href}
@@ -116,7 +116,7 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
       </nav>
 
       {/* Mobile Navigation */}
-      <div className="xl:hidden" ref={menuRef}>
+      <div className="min-[1440px]:hidden" ref={menuRef}>
         <Button variant="ghost" size="sm" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label={t("common:header.navigation.menuToggle")} aria-expanded={isMenuOpen} className="h-8 px-2">
           {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </Button>
@@ -124,7 +124,7 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
         {/* Mobile Dropdown Menu */}
         {isMenuOpen && (
           <div
-            className="absolute right-4 top-14 bg-card/95 backdrop-blur-xl border-2 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 min-w-[200px]"
+            className="absolute right-4 top-14 bg-card/95 backdrop-blur-xl border-2 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 min-w-[200px] max-w-[calc(100vw-2rem)]"
             role="navigation"
             aria-label={t("common:header.navigation.menu")}
           >
@@ -171,7 +171,7 @@ export function NavigationLinks({ className = "" }: NavigationLinksProps) {
             <div className="my-1 border-t" />
 
             {/* Theme and Language */}
-            <div className="flex items-center justify-between px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="text-sm text-muted-foreground">{t("common:header.navigation.theme")}</span>
                 <ThemeToggle />
